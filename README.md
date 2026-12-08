@@ -65,7 +65,20 @@ None: every test that `bun run test` runs passes, and `known-failing.json` is em
 
 ## Gate 3: what the laws cover
 
-The binding holds no state of its own: the Model is `null`, and the only handle (the core's host) lives inside the mount and is destroyed by its release. So there is no state machine to model. `laws/chart.oracle.test.tsx` states five laws about what the binding does with its props (host class and inline layout, SVG size, redraw on a new definition object, resource ids, cleanup on removal), each with an independent model, and `bun run gap` mutates `src/index.ts`. The survivors are Schema declarations that Effect UI reads for types only, the mount's final `Component.noop`, and the `Equal.byReferenceUnsafe` mark in `init`, whose only effect is to skip a deep comparison of a large definition (a cost, not a behaviour).
+The binding holds no state of its own: the Model is `null`, and the only handle (the core's host) lives inside the mount and is destroyed by its release. So there is no state machine to model. `laws/chart.oracle.test.tsx` states five laws about what the binding does with its props (host class and inline layout, SVG size, redraw on a new definition object, resource ids, cleanup on removal), each with an independent model, and `bun run gap` mutates `src/index.ts`. 65 of 76 mutants are killed. The 11 survivors are Schema declarations that Effect UI reads for types only, the empty `update` and the `$.set(null)` of a component with no state, the mount's final `Component.noop` (unreachable: the body waits on its change stream until the element goes), a skipped `undefined` style value, and the `Equal.byReferenceUnsafe` mark in `init`, whose only effect is to skip a deep comparison of a large definition (a cost, not a behaviour).
+
+## Measured
+
+All on this machine, Chromium 156, `effect` 4.2.1, React 19.2.8.
+
+| What | Result | Command |
+| --- | --- | --- |
+| Source size | 67 lines | `bun run loc` |
+| Upstream tests | 29 in 4 files: 8 adapted, 1 not-applicable, 20 not-exposed, 0 missing, 0 failing | `bun run check` |
+| Oracle | 44 hand-written scenarios and 120 generated sequences, 779 steps compared, 0 mismatches | `bun run oracle` |
+| Laws and gap check | 5 laws, 65 of 76 mutants killed | `bun run laws`, `bun run gap` |
+| Screenshots | 9 pairs, worst difference 0.00% | `bun run screens` |
+| Bench, 10,000-point line chart, 12 runs | first mount 28.3 ms against 27.1 ms for React (1.04x, slower); 200 data updates 1,832.7 ms against 1,820.6 ms (1.01x, slower); minimal consumer bundle 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal | `bun run bench` |
 
 ## Proof
 
