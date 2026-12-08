@@ -1,0 +1,76 @@
+# effect-ui-tanstack-charts
+
+An Effect UI counterpart of `@tanstack/charts/react` 1.5.0: one `Chart` component that mounts the framework-neutral renderer of `@tanstack/charts` on a host element, plus re-exports of the seven neutral names a client uses with it.
+
+| | |
+| --- | --- |
+| Derived from | `@tanstack/charts` `1.5.0`, entry `@tanstack/charts/react` (tag and commit in [UPSTREAM.md](UPSTREAM.md)) |
+| Kind | **minimal adapter**, 67 lines by `bun run loc`, binding `@tanstack/charts/dom` (`mountChart`), the framework-neutral entry that the React entry's `RendererChart` does the same work through |
+| Tests | **upstream's own tests** of the React entry, copied byte-identical into `upstream/` and ported into `test/`; `test/surface.test.tsx`, `test/types.test.ts` and `test/production.smoke.test.ts` are this port's own |
+| Runs on | `effect` 4.2.1 (peer dependency) and `@tanstack/charts` 1.5.0 (dependency). No React at run time. |
+
+Generated with Claude Code. Commits carry no co-author trailer.
+
+## Install
+
+Nothing is published to npm. Install from the repository URL at a commit:
+
+```sh
+bun add github:danielterwiel/effect-ui-tanstack-charts#<commit>
+```
+
+```ts
+import { Chart, defineChart, lineY, scaleLinear } from "effect-ui-tanstack-charts"
+
+const definition = defineChart({
+  marks: [lineY(rows, { x: "month", y: "value" })],
+  scales: { x: { scale: scaleLinear().domain([1, 12]) }, y: { scale: scaleLinear().domain([0, 100]) } }
+})
+
+const view = (h) => Chart(h, { key: "revenue", props: { definition, height: 240, ariaLabel: "Revenue" } })
+```
+
+## Exposed surface
+
+| Export | What it is | Upstream counterpart |
+| --- | --- | --- |
+| `Chart` | an Effect UI component and, as a call `Chart(h, { key, props })`, a typed one that infers the datum and coordinate types from `definition` | `Chart` of `@tanstack/charts/react` |
+| `ChartProps`, `ChartCommonProps` | the props, as upstream declares them, with `style` as a record of strings and numbers in place of `React.CSSProperties` | same names |
+| `defineChart`, `lineY`, `areaY`, `barY` | re-exports, not rewritten | `@tanstack/charts` |
+| `scaleLinear`, `scaleBand` | re-exports | `@tanstack/charts/scales/linear`, `/scales/band` |
+| `tooltip` | re-export (the core's DOM tooltip, used as `tooltip: { use: tooltip }`) | `@tanstack/charts/tooltip` |
+
+`Chart` takes every prop of the React entry's `Chart`: `definition`, `ariaLabel`, `ariaDescription`, `height`, `aspectRatio`, `width`, `initialWidth`, `className`, `style`, `tabIndex`, `idPrefix`, `renderSvg`, `measureText`, `onFocusChange`, `onFocusGroupChange`, `onSelect`, `onRender`. Callbacks are called by the core outside a handler, so they cannot return a message; a caller that needs to tell its component something does it through a store or a Command it owns.
+
+Anything else of `@tanstack/charts` (other marks, scales, transforms) is the core: import it from `@tanstack/charts` yourself; `Chart` takes the definitions it builds.
+
+## What is missing
+
+- Server rendering and hydration of `Chart` (React's `renderToString` and `hydrateRoot` path, `prerender`). The client renders on the client only, as its tests show. 12 upstream tests (one of them a table of 4 rows) need it and are `not-exposed`; `test/surface.test.tsx` checks the same markup properties on the client render.
+- The tooltip entry of the React package (`renderTooltipBody`, a React portal for tooltip content) and its `RendererChart`: 4 upstream tests (one of them a table of 2 rows), `not-exposed`. The core's own DOM tooltip works.
+- The canvas entry (`CanvasChart`): 4 upstream tests, `not-exposed`. A canvas mark inside an SVG chart does work (the upstream mixed-marks test is ported).
+- The table of 7 tests that check the `"use client"` directive is one `not-applicable` test (server components).
+- Gates 3 to 5 and the screenshots: see PROOF below for what ran.
+
+## Upstream tests that fail
+
+None: every test that `bun run test` runs passes, and `known-failing.json` is empty.
+
+## Known differences
+
+- A render with props equal to the last ones is not an update in Effect UI, so `host.update` is not called for it; React calls it for every render of the parent. The core re-measures typography on `update`, so the upstream test "avoids a post-mount font read but refreshes typography on later updates" passes a new `onSelect` closure for its second render.
+- `idPrefix` comes from the instance id of Effect UI where React uses `useId`; both are of the form `ts-chart-<id>`, and the oracle treats generated ids alike.
+- `definition` is compared by reference (marked with `Equal.byReferenceUnsafe`), as React compares it; every other prop is compared as Effect UI compares props.
+- The type tests that sit in an `if (false)` block of the upstream file are not kept in `test/Chart.test.tsx`: the JSX harness cannot take type arguments. `test/types.test.ts` holds the equivalent for `Chart(h, { props })`.
+
+## Proof
+
+Every number below is written by a script in this repository; the command is in the report it names.
+
+| Gate | Report | Command |
+| --- | --- | --- |
+| 1. Upstream tests, same premise | [PARITY.md](PARITY.md) | `bun run check` |
+| 2. The React original as the oracle, in Chromium | [ORACLE.md](ORACLE.md) | `bun run oracle` |
+| 3. Laws, models, mutants | [LAWS.md](LAWS.md), [GAPS.md](GAPS.md) | `bun run laws`, `bun run gap` |
+| 4. Screenshots of both, same states | [evidence/SCREENS.md](evidence/SCREENS.md) | `bun run screens` |
+| 5. Performance | [BENCH.md](BENCH.md) | `bun run bench` |

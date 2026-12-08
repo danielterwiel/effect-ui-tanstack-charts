@@ -1,0 +1,666 @@
+{
+  "upstreamDir": "upstream",
+  "portDir": "test",
+  "overridesFile": "parity.overrides.json",
+  "knownFailingFile": "known-failing.json",
+  "totals": {
+    "upstreamFiles": 4,
+    "upstreamTests": 29,
+    "ported": 0,
+    "adapted": 8,
+    "notApplicable": 1,
+    "notExposed": 20,
+    "missing": 0,
+    "knownFailing": 0,
+    "knownFailingEntries": 0,
+    "knownFailingOutsideOriginals": 0,
+    "skippedUpstream": 0,
+    "fewerExpectsWithReason": 0,
+    "extraPortTests": 12,
+    "pairedUpstreamLines": 1283,
+    "pairedUnchangedLines": 376,
+    "problems": 0
+  },
+  "problems": [],
+  "files": [
+    {
+      "file": "upstream/CanvasChart.test.tsx",
+      "portFile": null,
+      "tests": [
+        {
+          "describes": [
+            "React Canvas adapter"
+          ],
+          "title": "builds a client-only canvas scene once",
+          "occurrence": 0,
+          "upstreamLine": 80,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "CanvasChart of the React canvas entry (./canvas): the client draws SVG charts only",
+          "bodyChanged": null,
+          "upstreamExpects": 2,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React Canvas adapter"
+          ],
+          "title": "server-renders an accessible Canvas shell without using Canvas APIs",
+          "occurrence": 0,
+          "upstreamLine": 101,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "CanvasChart of the React canvas entry (./canvas): the client draws SVG charts only",
+          "bodyChanged": null,
+          "upstreamExpects": 12,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React Canvas adapter"
+          ],
+          "title": "hydrates the prerendered surface and keeps pointer and keyboard callbacks",
+          "occurrence": 0,
+          "upstreamLine": 130,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "CanvasChart of the React canvas entry (./canvas): the client draws SVG charts only",
+          "bodyChanged": null,
+          "upstreamExpects": 12,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React Canvas adapter"
+          ],
+          "title": "mounts directly without an SVG fallback",
+          "occurrence": 0,
+          "upstreamLine": 256,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "CanvasChart of the React canvas entry (./canvas): the client draws SVG charts only",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 4,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 327,
+      "unchangedLines": null,
+      "outsideChanged": null
+    },
+    {
+      "file": "upstream/Chart.test.tsx",
+      "portFile": "test/Chart.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "positions framework tick content from resolved layout across size and direction changes",
+          "occurrence": 0,
+          "upstreamLine": 228,
+          "portLine": 79,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "createRoot and act become render and rerender of the harness; React.createRef becomes a plain ref object; the expectations are unchanged",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "updates custom tooltip bodies when only the primary series changes",
+          "occurrence": 0,
+          "upstreamLine": 294,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "TooltipChart and RendererChart of the React tooltip entry (renderTooltipBody, a React portal for tooltip content); the adapter exposes the core DOM tooltip only",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "builds and serializes a client-only chart once before parent layout effects",
+          "occurrence": 0,
+          "upstreamLine": 368,
+          "portLine": 147,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "the parent is an Effect UI component whose element mount observes the SVG, the nearest thing to a parent layout effect; Chart is called as a child component",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "avoids a post-mount font read but refreshes typography on later updates",
+          "occurrence": 0,
+          "upstreamLine": 396,
+          "portLine": 188,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "a render with equal props is not an update in Effect UI, so the second render passes a new onSelect closure; the expectations are unchanged",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "mounts an application-owned client-only chart after hydration without a mismatch",
+          "occurrence": 0,
+          "upstreamLine": 438,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 7,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "keeps complete SSR markup and hydration identity in Strict Mode",
+          "occurrence": 0,
+          "upstreamLine": 479,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders the complete shared SVG renderer output",
+          "occurrence": 0,
+          "upstreamLine": 506,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 5,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders Canvas marks between SVG layers when a mark opts in",
+          "occurrence": 0,
+          "upstreamLine": 524,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders a deterministic proportional size",
+          "occurrence": 0,
+          "upstreamLine": 540,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "derives proportional initial geometry from an explicit width",
+          "occurrence": 0,
+          "upstreamLine": 555,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "falls back consistently for an invalid aspect ratio (%s)",
+          "occurrence": 0,
+          "upstreamLine": 572,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders an explicit SVG tab index",
+          "occurrence": 0,
+          "upstreamLine": 590,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders focus-disabled markup and hydrates it without replacing the SVG",
+          "occurrence": 0,
+          "upstreamLine": 604,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 5,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "server-renders unique scoped resource IDs for sibling charts",
+          "occurrence": 0,
+          "upstreamLine": 633,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 4,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "bridges pointer focus to the original datum",
+          "occurrence": 0,
+          "upstreamLine": 679,
+          "portLine": 230,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "createRoot becomes render; the parent useState that only stored the focused point is dropped, the callback still receives it",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "exposes controlled focus through the SVG render context",
+          "occurrence": 0,
+          "upstreamLine": 737,
+          "portLine": 280,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "createRoot becomes render of the harness; the expectations are unchanged",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "composes a custom tooltip with the default body and dismisses a pinned portal",
+          "occurrence": 0,
+          "upstreamLine": 814,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "TooltipChart and RendererChart of the React tooltip entry (renderTooltipBody, a React portal for tooltip content); the adapter exposes the core DOM tooltip only",
+          "bodyChanged": null,
+          "upstreamExpects": 20,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "mounts a pin-only tooltip body only for the pinned lifecycle",
+          "occurrence": 0,
+          "upstreamLine": 950,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "TooltipChart and RendererChart of the React tooltip entry (renderTooltipBody, a React portal for tooltip content); the adapter exposes the core DOM tooltip only",
+          "bodyChanged": null,
+          "upstreamExpects": 8,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "preserves the chart DOM when the definition is stable",
+          "occurrence": 0,
+          "upstreamLine": 1050,
+          "portLine": 356,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "createRoot and root.render become render and rerender; an equal re-render is not an update in Effect UI",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "mounts mixed marks without breaking the SVG render callback",
+          "occurrence": 0,
+          "upstreamLine": 1095,
+          "portLine": 400,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "createRoot becomes render of the harness; the expectations are unchanged",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "hydrates mixed server markup without replacing its layers",
+          "occurrence": 0,
+          "upstreamLine": 1129,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 3,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React adapter"
+          ],
+          "title": "hydrates complete server markup without replacing the SVG",
+          "occurrence": 0,
+          "upstreamLine": 1169,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only",
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 7,
+        "not-applicable": 0,
+        "not-exposed": 15,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 1243,
+      "unchangedLines": 362,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/exports.test.ts",
+      "portFile": "test/exports.test.ts",
+      "tests": [
+        {
+          "describes": [
+            "React package exports"
+          ],
+          "title": "preserves the client boundary when compiling %s",
+          "occurrence": 0,
+          "upstreamLine": 8,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-applicable",
+          "reason": "The directive 'use client' marks a React Server Components boundary; Effect UI has no server components.",
+          "concept": "server-components",
+          "api": null,
+          "bodyChanged": null,
+          "upstreamExpects": 1,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "React package exports"
+          ],
+          "title": "resolves every manifest entry",
+          "occurrence": 0,
+          "upstreamLine": 27,
+          "portLine": 6,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "the manifest is this package's, so the specifier is effect-ui-tanstack-charts; the check is the same",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 1,
+        "not-applicable": 1,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 40,
+      "unchangedLines": 14,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/tooltip.test.tsx",
+      "portFile": null,
+      "tests": [
+        {
+          "describes": [
+            "tooltip state ownership"
+          ],
+          "title": "updates only the body and still accepts parent props, strict=%s",
+          "occurrence": 0,
+          "upstreamLine": 31,
+          "portLine": null,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "not-exposed",
+          "reason": null,
+          "concept": null,
+          "api": "TooltipChart and RendererChart of the React tooltip entry (renderTooltipBody, a React portal for tooltip content); the adapter exposes the core DOM tooltip only",
+          "bodyChanged": null,
+          "upstreamExpects": 9,
+          "portExpects": null,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 1,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 124,
+      "unchangedLines": null,
+      "outsideChanged": null
+    }
+  ],
+  "supportFiles": [],
+  "portOnlyFiles": [
+    {
+      "file": "test/production.smoke.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/surface.test.tsx",
+      "tests": 9
+    },
+    {
+      "file": "test/types.test.ts",
+      "tests": 2
+    }
+  ],
+  "knownFailingOutsideOriginals": []
+}

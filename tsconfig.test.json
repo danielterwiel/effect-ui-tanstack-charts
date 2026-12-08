@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": false,
+    "jsx": "react-jsx",
+    "jsxImportSource": "effect-ui-harness",
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "paths": {
+      "@testing-library/react": [
+        "./harness/src/index.ts"
+      ],
+      "effect-ui-harness": [
+        "./harness/src/index.ts"
+      ],
+      "effect-ui-harness/*": [
+        "./harness/src/*"
+      ],
+      "effect-ui-tanstack-charts": [
+        "./src/index.ts"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "include": [
+    "test",
+    "harness",
+    "laws",
+    "vitest.setup.ts"
+  ]
+}
