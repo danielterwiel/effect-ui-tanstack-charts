@@ -1,0 +1,147 @@
+{
+  "run": "bb02ac8c9f92",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
+  "seed": 1,
+  "sources": [
+    "src/index.ts"
+  ],
+  "provisional": false,
+  "baseline": [
+    {
+      "file": "laws/chart.oracle.test.tsx",
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "total": 76,
+  "killed": 65,
+  "outcomes": {
+    "killed": 65,
+    "survived": 10,
+    "unreached": 1
+  },
+  "gaps": [
+    {
+      "id": "index.ts:M3",
+      "source": "src/index.ts",
+      "line": 55,
+      "function": "cssText",
+      "operator": "if-false",
+      "original": "value === undefined",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M20",
+      "source": "src/index.ts",
+      "line": 65,
+      "function": "Surface",
+      "operator": "field-drop",
+      "original": "args: { props: Schema.Any, idPrefix: Schema.String }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M22",
+      "source": "src/index.ts",
+      "line": 65,
+      "function": "Surface",
+      "operator": "field-drop",
+      "original": "idPrefix: Schema.String",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M39",
+      "source": "src/index.ts",
+      "line": 77,
+      "function": "Surface",
+      "operator": "return-undefined",
+      "original": "Component.noop",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M43",
+      "source": "src/index.ts",
+      "line": 87,
+      "function": "ChartComponent",
+      "operator": "field-drop",
+      "original": "props: Props",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M44",
+      "source": "src/index.ts",
+      "line": 88,
+      "function": "ChartComponent",
+      "operator": "field-drop",
+      "original": "model: Schema.Null",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M45",
+      "source": "src/index.ts",
+      "line": 89,
+      "function": "ChartComponent",
+      "operator": "field-drop",
+      "original": "message: Schema.Never",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M47",
+      "source": "src/index.ts",
+      "line": 92,
+      "function": "init",
+      "operator": "delete-call",
+      "original": "keepByReference($.props)",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M48",
+      "source": "src/index.ts",
+      "line": 93,
+      "function": "init",
+      "operator": "return-undefined",
+      "original": "$.set(null)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M49",
+      "source": "src/index.ts",
+      "line": 93,
+      "function": "init",
+      "operator": "value-undefined",
+      "original": "$.set(null)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "index.ts:M52",
+      "source": "src/index.ts",
+      "line": 99,
+      "function": "update",
+      "operator": "field-drop",
+      "original": "update: ($) => $.model",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    }
+  ]
+}

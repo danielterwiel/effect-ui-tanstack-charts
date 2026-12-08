@@ -50,7 +50,7 @@ Anything else of `@tanstack/charts` (other marks, scales, transforms) is the cor
 - The tooltip entry of the React package (`renderTooltipBody`, a React portal for tooltip content) and its `RendererChart`: 4 upstream tests (one of them a table of 2 rows), `not-exposed`. The core's own DOM tooltip works.
 - The canvas entry (`CanvasChart`): 4 upstream tests, `not-exposed`. A canvas mark inside an SVG chart does work (the upstream mixed-marks test is ported).
 - The table of 7 tests that check the `"use client"` directive is one `not-applicable` test (server components).
-- Gates 3 to 5 and the screenshots: see PROOF below for what ran.
+- Gate 6 (a fresh agent tries to break it) has not run.
 
 ## Upstream tests that fail
 
@@ -62,6 +62,10 @@ None: every test that `bun run test` runs passes, and `known-failing.json` is em
 - `idPrefix` comes from the instance id of Effect UI where React uses `useId`; both are of the form `ts-chart-<id>`, and the oracle treats generated ids alike.
 - `definition` is compared by reference (marked with `Equal.byReferenceUnsafe`), as React compares it; every other prop is compared as Effect UI compares props.
 - The type tests that sit in an `if (false)` block of the upstream file are not kept in `test/Chart.test.tsx`: the JSX harness cannot take type arguments. `test/types.test.ts` holds the equivalent for `Chart(h, { props })`.
+
+## Gate 3: what the laws cover
+
+The binding holds no state of its own: the Model is `null`, and the only handle (the core's host) lives inside the mount and is destroyed by its release. So there is no state machine to model. `laws/chart.oracle.test.tsx` states five laws about what the binding does with its props (host class and inline layout, SVG size, redraw on a new definition object, resource ids, cleanup on removal), each with an independent model, and `bun run gap` mutates `src/index.ts`. The survivors are Schema declarations that Effect UI reads for types only, the mount's final `Component.noop`, and the `Equal.byReferenceUnsafe` mark in `init`, whose only effect is to skip a deep comparison of a large definition (a cost, not a behaviour).
 
 ## Proof
 

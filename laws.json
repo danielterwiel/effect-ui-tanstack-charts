@@ -1,0 +1,44 @@
+{
+  "files": 1,
+  "properties": [
+    {
+      "id": "chart.layout",
+      "file": "laws/chart.oracle.test.tsx",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "id": "chart.unmount",
+      "file": "laws/chart.oracle.test.tsx",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "chart.size",
+      "file": "laws/chart.oracle.test.tsx",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "chart.redraw",
+      "file": "laws/chart.oracle.test.tsx",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "id": "chart.ids",
+      "file": "laws/chart.oracle.test.tsx",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0
+    }
+  ],
+  "tests": 43,
+  "passed": 43,
+  "failed": 0,
+  "failures": []
+}
