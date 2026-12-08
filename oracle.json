@@ -1,0 +1,437 @@
+{
+  "chromium": "156.0.8078.4",
+  "options": {
+    "includeClass": true,
+    "includeStyle": true,
+    "generatedIds": [
+      "ts-chart-[a-zA-Z0-9_-]*r[0-9a-z]+(?=[-\"\\s)#]|$)"
+    ]
+  },
+  "ignore": [],
+  "builtInIgnore": [
+    {
+      "kind": "element",
+      "selector": "head, script, style, link, template, noscript",
+      "reason": "not rendered content"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "spark first render with 1 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "spark first render with 2 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "spark first render with 5 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "spark first render with 12 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "spark first render with 100 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "bar first render with 1 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "bar first render with 2 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "bar first render with 5 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "bar first render with 12 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "bar first render with 100 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "line first render with 1 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "line first render with 2 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "line first render with 5 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "line first render with 12 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "line first render with 100 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "area first render with 1 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "area first render with 2 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "area first render with 5 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "area first render with 12 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "area first render with 100 row(s)",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "spark pointer moves across the plot",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "bar pointer moves across the plot",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "line pointer moves across the plot",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "area pointer moves across the plot",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "spark keyboard navigation",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 11,
+      "stepsCompared": 11,
+      "mismatch": null
+    },
+    {
+      "name": "bar keyboard navigation",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 11,
+      "stepsCompared": 11,
+      "mismatch": null
+    },
+    {
+      "name": "line keyboard navigation",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 11,
+      "stepsCompared": 11,
+      "mismatch": null
+    },
+    {
+      "name": "area keyboard navigation",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 11,
+      "stepsCompared": 11,
+      "mismatch": null
+    },
+    {
+      "name": "spark click selects and clears",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "bar click selects and clears",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "line click selects and clears",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "area click selects and clears",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "spark data changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "bar data changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "line data changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "area data changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "spark height and width changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "bar height and width changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "line height and width changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "area height and width changes",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "kind switches keep the chart element",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "data change while the pointer rests on the plot",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "viewport resize with a fluid frame",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "bar chart fluid frame at a narrow width",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    }
+  ],
+  "generated": [
+    {
+      "name": "generated sequences on a spark chart",
+      "subject": "chart",
+      "clock": "real",
+      "seed": 7,
+      "path": null,
+      "sequencesRequested": 30,
+      "sequencesRun": 30,
+      "longestSequence": 9,
+      "stepsCompared": 144,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "generated sequences on a bar chart",
+      "subject": "chart",
+      "clock": "real",
+      "seed": 7,
+      "path": null,
+      "sequencesRequested": 30,
+      "sequencesRun": 30,
+      "longestSequence": 9,
+      "stepsCompared": 144,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "generated sequences on a line chart",
+      "subject": "chart",
+      "clock": "real",
+      "seed": 7,
+      "path": null,
+      "sequencesRequested": 30,
+      "sequencesRun": 30,
+      "longestSequence": 9,
+      "stepsCompared": 144,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "generated sequences on a area chart",
+      "subject": "chart",
+      "clock": "real",
+      "seed": 7,
+      "path": null,
+      "sequencesRequested": 30,
+      "sequencesRun": 30,
+      "longestSequence": 9,
+      "stepsCompared": 144,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    }
+  ],
+  "problems": [],
+  "totals": {
+    "handWritten": 44,
+    "generatedSequences": 120,
+    "stepsCompared": 751,
+    "mismatches": 0
+  }
+}

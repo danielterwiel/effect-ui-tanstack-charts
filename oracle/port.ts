@@ -3,20 +3,20 @@ import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
 import { Chart } from "../src/index.ts"
 import type { Json, Subjects } from "./kit/types.ts"
-import { buildDefinition, makeRows, pointOf } from "./shared.ts"
+import { buildDefinition, makeRows, pointOf, widthStyle } from "./shared.ts"
 import type { ChartParams, Kind, Row } from "./shared.ts"
 
 const Message = UiSchema.TaggedEnum({
   SetRows: { rows: Schema.Any },
   SetHeight: { height: Schema.Number },
-  SetWidth: { width: Schema.Number },
+  SetWidth: { width: Schema.Union([Schema.Number, Schema.String]) },
   SetKind: { kind: Schema.String }
 })
 
 const Subject = Html.component({
   name: "OracleChart",
   props: Schema.Struct({ params: Schema.Any, callback: Schema.Any }),
-  model: Schema.Struct({ rows: Schema.Any, height: Schema.Number, width: Schema.Number, kind: Schema.String, definition: Schema.Any }),
+  model: Schema.Struct({ rows: Schema.Any, height: Schema.Number, width: Schema.Union([Schema.Number, Schema.String]), kind: Schema.String, definition: Schema.Any }),
   message: Message
 }).make({
   init: ($) => {
@@ -37,7 +37,7 @@ const Subject = Html.component({
   },
   view: (h, model) => {
     const callback = h.props.callback as (name: string) => (...args: ReadonlyArray<unknown>) => void
-    return h.div.attr("data-testid", "frame").style({ width: `${model.width}px` }).children(
+    return h.div.attr("data-testid", "frame").style({ width: widthStyle(model.width) }).children(
       Chart(h, {
         key: "chart",
         props: {
@@ -67,7 +67,7 @@ export const subjects: Subjects = {
       commands: {
         setData: (count: Json = 0, seed: Json = 1) => send(Message.SetRows({ rows: makeRows(Number(count), Number(seed)) })),
         setHeight: (height: Json = 0) => send(Message.SetHeight({ height: Number(height) })),
-        setWidth: (width: Json = 0) => send(Message.SetWidth({ width: Number(width) })),
+        setWidth: (width: Json = 0) => send(Message.SetWidth({ width: width as number | string })),
         setKind: (kind: Json = "spark") => send(Message.SetKind({ kind: String(kind) }))
       },
       unmount: () => Effect.runPromise(Scope.close(scope, Exit.void))

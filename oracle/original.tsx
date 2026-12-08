@@ -9,7 +9,7 @@ import type { ChartParams, Kind, Row } from "./shared.ts"
 interface Handles {
   setRows: (rows: ReadonlyArray<Row>) => void
   setHeight: (height: number) => void
-  setWidth: (width: number) => void
+  setWidth: (width: number | string) => void
   setKind: (kind: Kind) => void
 }
 
@@ -48,7 +48,7 @@ export const subjects: Subjects = {
       commands: {
         setData: (count, seed) => flushSync(() => handles.setRows(rowsOf(count ?? 0, seed ?? 1))),
         setHeight: (height) => flushSync(() => handles.setHeight(Number(height))),
-        setWidth: (width) => flushSync(() => handles.setWidth(Number(width))),
+        setWidth: (width) => flushSync(() => handles.setWidth(width as number | string)),
         setKind: (kind) => flushSync(() => handles.setKind(String(kind) as Kind))
       },
       unmount: () => reactRoot.unmount()

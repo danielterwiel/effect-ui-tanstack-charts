@@ -16,7 +16,7 @@ export interface ChartParams {
   readonly kind: Kind
   readonly rows: ReadonlyArray<Row>
   readonly height?: number
-  readonly width?: number
+  readonly width?: number | string
 }
 
 export const makeRows = (count: number, seed = 1): Array<Row> =>
@@ -80,3 +80,5 @@ export const pointOf = (point: unknown): unknown => {
   const { datum, xValue, yValue } = point as { datum: unknown; xValue: unknown; yValue: unknown }
   return { datum, xValue: String(xValue), yValue: String(yValue) }
 }
+
+export const widthStyle = (width: number | string): string => (typeof width === "number" ? `${width}px` : width)
