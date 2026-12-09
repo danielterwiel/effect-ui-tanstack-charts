@@ -18,11 +18,11 @@ Result: **PASS**
 | bars hovered | 640x760 | 0 | 0.00% | 0% | identical |
 | line hovered | 640x760 | 0 | 0.00% | 0% | identical |
 | sparkline hovered | 640x760 | 0 | 0.00% | 0% | identical |
-| line focused by the keyboard | 640x760 | 0 | 0.00% | 0.0010%: Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides | identical |
-| bars focused then cleared | 640x760 | 0 | 0.00% | 0.20%: Chromium sometimes rasterises two thin gridlines of the bar chart a few levels lighter in one of the two sessions (688 pixels in a band of 2 pixel rows, 8 levels at most, found in 3 of 22 runs); the DOM of both sides is equal at that point (oracle) | identical |
+| line focused by the keyboard | 640x760 | 0 | 0.00% | 0.0011%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 1 of 19 runs (5 pixels, 7 levels at most), the port in 0 of 19; original against port in the same run: 1 of 20 | identical |
+| bars focused then cleared | 640x760 | 0 | 0.00% | 0.15%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 1 of 19 runs and the port in 1 of 19 (694 pixels in two gridline rows, 14 levels at most each); original against port in the same run: 0 of 20 | identical |
 | area clicked | 640x760 | 0 | 0.00% | 0% | identical |
 | narrow viewport | 360x900 | 0 | 0.00% | 0% | identical |
-| line after a click and a hover elsewhere | 640x760 | 2 | 0.0004% | 0.0010%: Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides | within the allowance |
+| line after a click and a hover elsewhere | 640x760 | 2 | 0.0004% | 0.0005%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 6 of 19 runs and the port in 7 of 19 (2 pixels, 2 levels at most each) | within the allowance |
 
 ## Images
 
@@ -37,3 +37,7 @@ Result: **PASS**
 | area clicked | ![original](area-clicked.original.png) | ![port](area-clicked.port.png) | ![difference](area-clicked.diff.png) |
 | narrow viewport | ![original](narrow-viewport.original.png) | ![port](narrow-viewport.port.png) | ![difference](narrow-viewport.diff.png) |
 | line after a click and a hover elsewhere | ![original](line-after-a-click-and-a-hover-elsewhere.original.png) | ![port](line-after-a-click-and-a-hover-elsewhere.port.png) | ![difference](line-after-a-click-and-a-hover-elsewhere.diff.png) |
+
+## Noise of the browser, measured
+
+The three states with an allowance were taken in 20 separate sessions per side (`node scripts/noise.ts 20`). The original differs from its own first run in 1 of 19 runs (line focused, 5 pixels, 7 levels), 6 of 19 (line after a click, 2 pixels, 2 levels) and 1 of 19 (bars, 694 pixels, 14 levels); the port in 0 of 19, 7 of 19 and 1 of 19 with the same counts. The allowances equal the largest count seen.

@@ -25,7 +25,7 @@ const evidenceFile = /\.(original|port|diff)\.png$/
 
 const twoFrames = "new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))"
 
-const capture = async (origin: string, state: DemoState, side: "original" | "port", file: string, sessionPrefix: string): Promise<void> => {
+export const capture = async (origin: string, state: DemoState, side: "original" | "port", file: string, sessionPrefix: string): Promise<void> => {
   const session = freshSessionName(sessionPrefix)
   const call = async (...args: ReadonlyArray<string>): Promise<void> => {
     const result = await callAgentBrowser(session, args)

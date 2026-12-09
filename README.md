@@ -65,6 +65,22 @@ Anything else of `@tanstack/charts` (other marks, scales, transforms) is the cor
 | `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (NaN) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
 | `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (Infinity) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
 
+## Screenshot noise, measured
+
+`node scripts/noise.ts 20` takes each of the three allowance states in 20 separate browser sessions per side, in the order original, port, original, port, and compares each run with the first run of its own side and the two sides within a run.
+
+| State | Original against its own first run | Port against its own first run | Original against port, same run | Allowance kept |
+| --- | --- | --- | --- | --- |
+| line focused by the keyboard | 1 of 19 differ, 5 pixels, 7 levels at most | 0 of 19 | 1 of 20 differ | 0.0011% (5 pixels) |
+| line after a click and a hover elsewhere | 6 of 19 differ, 2 pixels, 2 levels at most | 7 of 19 differ, 2 pixels, 2 levels | 0 of 20 (first run) | 0.0005% (2 pixels) |
+| bars focused then cleared | 1 of 19 differ, 694 pixels (two gridline rows), 14 levels at most | 1 of 19 differ, 694 pixels, 14 levels | 0 of 20 | 0.15% (694 pixels) |
+
+The original differs from itself in the same places as the port does, so the allowances cover Chromium's own run-to-run noise, not a difference of the port. The counts come from one measurement; the allowance is the largest count seen.
+
+## Why the share of unchanged lines is 41.8% and three tests are listed
+
+The share of upstream lines kept unchanged rose from 29.3% to 41.8% when eight server-render tests were ported as client mounts (only their arrange step changed). It stays under half because the arrange step of every adapted test differs (a harness `render` where React uses `createRoot` and `act`) and 12 tests are `not-exposed` and not ported. Three tests (six table rows: proportional size, explicit width, invalid aspect ratio) are on the ledger because a client mount serializes the inline style as `aspect-ratio: 2 / 1` where React's server string is `aspect-ratio:2`. Measured once: the React original mounted on the client (`createRoot` in jsdom) serializes the host style as `position: relative; width: 100%; aspect-ratio: 2 / 1;` and, for an invalid ratio, `position: relative; width: 480px; height: 320px;`, the same text as the port. So the difference is between server and client rendering, not between React and the port.
+
 ## Known differences
 
 - A render with props equal to the last ones is not an update in Effect UI, so `host.update` is not called for it; React calls it for every render of the parent, and the core re-reads the host's computed typography on each `update`. The user-visible effect, measured with the oracle kit: after a style change made on the chart surface from outside (for example `fontFamily: monospace`), a parent re-render with every chart prop stable lays the chart out again on React (`x1="30.41"`) and not on the port (`x1="30.45"`). The core has no public refresh or font observer except its own `FontFaceSet loadingdone` listener, which both sides share. The port's way to ask for it is the `revision` number prop: bump it and the chart updates and re-reads typography as React does on every render. The oracle scenario "a parent render with every chart prop stable re-lays-out after a font change" passes `revision` on the port; without it that scenario fails (checked). The remaining difference: a user who changes the surface style from outside and sets no new prop gets no re-layout until the next changed prop.
@@ -85,9 +101,9 @@ All on this machine, Chromium 156, `effect` 4.2.1, React 19.2.8.
 | Source size | 67 lines | `bun run loc` |
 | Upstream tests | 29 in 4 files: 16 adapted, 1 not-applicable, 12 not-exposed, 0 missing, 3 failing (6 table rows, listed) | `bun run check` |
 | Oracle | 45 hand-written scenarios and 120 generated sequences, 784 steps compared, 0 mismatches | `bun run oracle` |
-| Laws and gap check | 5 laws, 65 of 76 mutants killed | `bun run laws`, `bun run gap` |
-| Screenshots | 9 pairs; 10 runs in a row pass; 6 of 9 identical every time, 3 states carry a stated allowance (0.001%, 0.001%, 0.2%) for Chromium raster noise of thin lines: 2 isolated pixels of at most 2 levels, and a band of two gridlines 8 levels at most (found in 3 of 22 runs) | `bun run screens` |
-| Bench, 10,000-point line chart, 12 runs | first mount 28.3 ms against 27.1 ms for React (1.04x, slower); 200 data updates 1,832.7 ms against 1,820.6 ms (1.01x, slower); minimal consumer bundle 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal | `bun run bench` |
+| Laws and gap check | 5 laws, 43 of 43 tests, 65 of 76 mutants killed (re-run after the `revision` prop; no surviving mutant concerns it) | `bun run laws`, `bun run gap` |
+| Screenshots | 9 pairs, 6 identical in every run; 3 states carry a stated allowance for Chromium noise measured in 20 separate sessions per side (see below); 13 runs in a row pass | `bun run screens` |
+| Bench, 10,000-point line chart, 12 runs | first mount 23.8 ms against 23.1 ms for React (1.03x, slower); 200 data updates 1,662.1 ms against 1,684.6 ms (0.99x); minimal consumer bundle 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal | `bun run bench` |
 
 ## Proof
 

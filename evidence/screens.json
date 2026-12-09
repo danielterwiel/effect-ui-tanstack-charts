@@ -66,8 +66,8 @@
       "differentPixels": 0,
       "percent": 0,
       "sizeMismatch": false,
-      "allowedPercent": 0.001,
-      "allowedReason": "Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides",
+      "allowedPercent": 0.0011,
+      "allowedReason": "Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 1 of 19 runs (5 pixels, 7 levels at most), the port in 0 of 19; original against port in the same run: 1 of 20",
       "withinAllowance": true
     },
     {
@@ -80,8 +80,8 @@
       "differentPixels": 0,
       "percent": 0,
       "sizeMismatch": false,
-      "allowedPercent": 0.2,
-      "allowedReason": "Chromium sometimes rasterises two thin gridlines of the bar chart a few levels lighter in one of the two sessions (688 pixels in a band of 2 pixel rows, 8 levels at most, found in 3 of 22 runs); the DOM of both sides is equal at that point (oracle)",
+      "allowedPercent": 0.15,
+      "allowedReason": "Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 1 of 19 runs and the port in 1 of 19 (694 pixels in two gridline rows, 14 levels at most each); original against port in the same run: 0 of 20",
       "withinAllowance": true
     },
     {
@@ -122,8 +122,8 @@
       "differentPixels": 2,
       "percent": 0.00041118421052631577,
       "sizeMismatch": false,
-      "allowedPercent": 0.001,
-      "allowedReason": "Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides",
+      "allowedPercent": 0.0005,
+      "allowedReason": "Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 6 of 19 runs and the port in 7 of 19 (2 pixels, 2 levels at most each)",
       "withinAllowance": true
     }
   ],
@@ -138,8 +138,8 @@
     "differentPixels": 2,
     "percent": 0.00041118421052631577,
     "sizeMismatch": false,
-    "allowedPercent": 0.001,
-    "allowedReason": "Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides",
+    "allowedPercent": 0.0005,
+    "allowedReason": "Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 6 of 19 runs and the port in 7 of 19 (2 pixels, 2 levels at most each)",
     "withinAllowance": true
   }
 }
