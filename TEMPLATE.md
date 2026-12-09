@@ -53,7 +53,7 @@ Every report uses paths relative to the repository root. None holds a date, so a
 | `parity` | compares `upstream/` with `test/` | `PARITY.md`, `parity.json` | see "Parity" |
 | `build` | `src/` to `dist/`: JavaScript by vite, declarations by `tsc`, CSS copied | `dist/` | see "Build" |
 | `loc` | per file under `src/`: types and comments erased, blank lines dropped. `--json` for data. | prints | a file does not compile |
-| `check` | `typecheck`, `test`, `parity`, `build` | as above | any of them fails |
+| `check` | `typecheck`, `build`, `test`, `parity`; the build comes before the tests, as the test of the README's usage example runs against `dist/` | as above | any of them fails |
 | `oracle` | React original and port in Chromium, compared after every step. `--seed <n>`. | `ORACLE.md`, `oracle.json` | any mismatch or problem |
 | `screens` | screenshots of both sides at named states through `agent-browser` | `evidence/*.png`, `evidence/SCREENS.md`, `evidence/screens.json` | a pair differs beyond its allowance |
 | `check:browser` | `oracle`, then `screens` | as above | |

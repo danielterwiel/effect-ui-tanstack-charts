@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "effect-ui-template",
+      "name": "@danielterwiel/effect-ui-tanstack-charts",
       "dependencies": {
         "@tanstack/charts": "1.5.0",
       },

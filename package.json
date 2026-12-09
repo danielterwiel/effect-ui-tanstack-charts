@@ -1,17 +1,35 @@
 {
-  "name": "effect-ui-tanstack-charts",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@danielterwiel/effect-ui-tanstack-charts",
+  "version": "0.1.0",
   "description": "Minimal Effect UI adapter over the framework-neutral entries of @tanstack/charts, the counterpart of @tanstack/charts/react 1.5.0",
+  "keywords": [
+    "effect",
+    "effect-ui",
+    "tanstack",
+    "tanstack-charts",
+    "charts",
+    "chart",
+    "svg",
+    "visualization"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielterwiel/effect-ui-tanstack-charts.git"
+  },
+  "homepage": "https://github.com/danielterwiel/effect-ui-tanstack-charts#readme",
+  "bugs": {
+    "url": "https://github.com/danielterwiel/effect-ui-tanstack-charts/issues"
+  },
   "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "packageManager": "bun@1.4.5",
   "sideEffects": false,
   "files": [
     "dist",
     "LICENSE",
-    "README.md",
-    "UPSTREAM.md"
+    "README.md"
   ],
   "exports": {
     ".": {
@@ -19,6 +37,9 @@
       "import": "./dist/index.js"
     },
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit && node node_modules/typescript/bin/tsc -p tsconfig.test.json",
@@ -29,7 +50,7 @@
     "parity": "node scripts/parity.ts",
     "build": "node scripts/build.ts",
     "loc": "node scripts/loc.ts",
-    "check": "bun run typecheck && bun run test && bun run parity && bun run build",
+    "check": "bun run typecheck && bun run build && bun run test && bun run parity",
     "oracle": "node scripts/oracle.ts",
     "oracle:selftest": "node scripts/oracle-selftest.ts",
     "screens": "node scripts/screens.ts",
