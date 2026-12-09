@@ -7,7 +7,7 @@ Result: **PASS**
 | Measure | Value |
 | --- | --- |
 | Screenshot pairs | 9 |
-| Worst difference | 0.00% (initial) |
+| Worst difference | 0.0004% (line after a click and a hover elsewhere) |
 | Pairs over their allowance | 0 |
 
 ## Pairs
@@ -18,11 +18,11 @@ Result: **PASS**
 | bars hovered | 640x760 | 0 | 0.00% | 0% | identical |
 | line hovered | 640x760 | 0 | 0.00% | 0% | identical |
 | sparkline hovered | 640x760 | 0 | 0.00% | 0% | identical |
-| line focused by the keyboard | 640x760 | 0 | 0.00% | 0% | identical |
-| bars focused then cleared | 640x760 | 0 | 0.00% | 0% | identical |
+| line focused by the keyboard | 640x760 | 0 | 0.00% | 0.0010%: Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides | identical |
+| bars focused then cleared | 640x760 | 0 | 0.00% | 0.20%: Chromium sometimes rasterises two thin gridlines of the bar chart a few levels lighter in one of the two sessions (688 pixels in a band of 2 pixel rows, 8 levels at most, found in 3 of 22 runs); the DOM of both sides is equal at that point (oracle) | identical |
 | area clicked | 640x760 | 0 | 0.00% | 0% | identical |
 | narrow viewport | 360x900 | 0 | 0.00% | 0% | identical |
-| line after a click and a hover elsewhere | 640x760 | 0 | 0.00% | 0% | identical |
+| line after a click and a hover elsewhere | 640x760 | 2 | 0.0004% | 0.0010%: Chromium rasterises a few anti-aliased pixels of thin chart lines one or two levels apart from one session to the next; found in 2 of 10 runs as 2 isolated pixels of at most 2 levels, the same markup on both sides | within the allowance |
 
 ## Images
 

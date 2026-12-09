@@ -86,7 +86,7 @@ All on this machine, Chromium 156, `effect` 4.2.1, React 19.2.8.
 | Upstream tests | 29 in 4 files: 16 adapted, 1 not-applicable, 12 not-exposed, 0 missing, 3 failing (6 table rows, listed) | `bun run check` |
 | Oracle | 45 hand-written scenarios and 120 generated sequences, 784 steps compared, 0 mismatches | `bun run oracle` |
 | Laws and gap check | 5 laws, 65 of 76 mutants killed | `bun run laws`, `bun run gap` |
-| Screenshots | 9 pairs, worst difference 0.00% | `bun run screens` |
+| Screenshots | 9 pairs; 10 runs in a row pass; 6 of 9 identical every time, 3 states carry a stated allowance (0.001%, 0.001%, 0.2%) for Chromium raster noise of thin lines: 2 isolated pixels of at most 2 levels, and a band of two gridlines 8 levels at most (found in 3 of 22 runs) | `bun run screens` |
 | Bench, 10,000-point line chart, 12 runs | first mount 28.3 ms against 27.1 ms for React (1.04x, slower); 200 data updates 1,832.7 ms against 1,820.6 ms (1.01x, slower); minimal consumer bundle 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal | `bun run bench` |
 
 ## Proof
