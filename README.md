@@ -46,7 +46,7 @@ Anything else of `@tanstack/charts` (other marks, scales, transforms) is the cor
 
 ## What is missing
 
-- Server rendering and hydration of `Chart` (React's `renderToString` and `hydrateRoot` path, `prerender`). The client renders on the client only, as its tests show. 12 upstream tests (one of them a table of 4 rows) need it and are `not-exposed`; `test/surface.test.tsx` checks the same markup properties on the client render.
+- Server rendering and hydration of `Chart` (React's `renderToString` and `hydrateRoot` path, `prerender`). The client renders on the client only, as its tests show. Of the 12 + 8 upstream tests of this group, the ones whose premise is geometry, tab index, ids or markup are ported as `adapted` with a client mount (8 of them, 6 of which fail on the exact string form of the inline style and are listed in `known-failing.json`); 4 remain `not-exposed`.
 - The tooltip entry of the React package (`renderTooltipBody`, a React portal for tooltip content) and its `RendererChart`: 4 upstream tests (one of them a table of 2 rows), `not-exposed`. The core's own DOM tooltip works.
 - The canvas entry (`CanvasChart`): 4 upstream tests, `not-exposed`. A canvas mark inside an SVG chart does work (the upstream mixed-marks test is ported).
 - The table of 7 tests that check the `"use client"` directive is one `not-applicable` test (server components).
@@ -54,11 +54,20 @@ Anything else of `@tanstack/charts` (other marks, scales, transforms) is the cor
 
 ## Upstream tests that fail
 
-None: every test that `bun run test` runs passes, and `known-failing.json` is empty.
+6 tests fail in this port. They run on every `bun run test` and stay red: nothing is skipped and no test is changed to hide it. `known-failing.json` holds the list, and `bun run check` fails when the list and the run differ. Each entry is a debt, not a pass.
+
+| Test file | Test | Class | Reason |
+| --- | --- | --- | --- |
+| `test/Chart.test.tsx` | React adapter › server-renders a deterministic proportional size | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'aspect-ratio:2' cannot match, while the viewBox assertions before it pass. |
+| `test/Chart.test.tsx` | React adapter › derives proportional initial geometry from an explicit width | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'width:900px' cannot match, while the viewBox assertions before it pass. |
+| `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (0) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
+| `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (-2) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
+| `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (NaN) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
+| `test/Chart.test.tsx` | React adapter › falls back consistently for an invalid aspect ratio (Infinity) | other | The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass. |
 
 ## Known differences
 
-- A render with props equal to the last ones is not an update in Effect UI, so `host.update` is not called for it; React calls it for every render of the parent. The core re-measures typography on `update`, so the upstream test "avoids a post-mount font read but refreshes typography on later updates" passes a new `onSelect` closure for its second render.
+- A render with props equal to the last ones is not an update in Effect UI, so `host.update` is not called for it; React calls it for every render of the parent, and the core re-reads the host's computed typography on each `update`. The user-visible effect, measured with the oracle kit: after a style change made on the chart surface from outside (for example `fontFamily: monospace`), a parent re-render with every chart prop stable lays the chart out again on React (`x1="30.41"`) and not on the port (`x1="30.45"`). The core has no public refresh or font observer except its own `FontFaceSet loadingdone` listener, which both sides share. The port's way to ask for it is the `revision` number prop: bump it and the chart updates and re-reads typography as React does on every render. The oracle scenario "a parent render with every chart prop stable re-lays-out after a font change" passes `revision` on the port; without it that scenario fails (checked). The remaining difference: a user who changes the surface style from outside and sets no new prop gets no re-layout until the next changed prop.
 - `idPrefix` comes from the instance id of Effect UI where React uses `useId`; both are of the form `ts-chart-<id>`, and the oracle treats generated ids alike.
 - `definition` is compared by reference (marked with `Equal.byReferenceUnsafe`), as React compares it; every other prop is compared as Effect UI compares props.
 - The type tests that sit in an `if (false)` block of the upstream file are not kept in `test/Chart.test.tsx`: the JSX harness cannot take type arguments. `test/types.test.ts` holds the equivalent for `Chart(h, { props })`.
@@ -74,8 +83,8 @@ All on this machine, Chromium 156, `effect` 4.2.1, React 19.2.8.
 | What | Result | Command |
 | --- | --- | --- |
 | Source size | 67 lines | `bun run loc` |
-| Upstream tests | 29 in 4 files: 8 adapted, 1 not-applicable, 20 not-exposed, 0 missing, 0 failing | `bun run check` |
-| Oracle | 44 hand-written scenarios and 120 generated sequences, 779 steps compared, 0 mismatches | `bun run oracle` |
+| Upstream tests | 29 in 4 files: 16 adapted, 1 not-applicable, 12 not-exposed, 0 missing, 3 failing (6 table rows, listed) | `bun run check` |
+| Oracle | 45 hand-written scenarios and 120 generated sequences, 784 steps compared, 0 mismatches | `bun run oracle` |
 | Laws and gap check | 5 laws, 65 of 76 mutants killed | `bun run laws`, `bun run gap` |
 | Screenshots | 9 pairs, worst difference 0.00% | `bun run screens` |
 | Bench, 10,000-point line chart, 12 runs | first mount 28.3 ms against 27.1 ms for React (1.04x, slower); 200 data updates 1,832.7 ms against 1,820.6 ms (1.01x, slower); minimal consumer bundle 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal | `bun run bench` |

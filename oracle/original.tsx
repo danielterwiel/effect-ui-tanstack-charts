@@ -11,6 +11,7 @@ interface Handles {
   setHeight: (height: number) => void
   setWidth: (width: number | string) => void
   setKind: (kind: Kind) => void
+  touch: () => void
 }
 
 const Subject = ({ params, handles, callback }: { params: ChartParams; handles: Handles; callback: (name: string) => (...args: ReadonlyArray<unknown>) => void }) => {
@@ -18,12 +19,13 @@ const Subject = ({ params, handles, callback }: { params: ChartParams; handles: 
   const [height, setHeight] = useState(params.height ?? 240)
   const [width, setWidth] = useState(params.width ?? 480)
   const [kind, setKind] = useState(params.kind)
-  Object.assign(handles, { setRows, setHeight, setWidth, setKind })
+  const [touches, setTouches] = useState(0)
+  Object.assign(handles, { setRows, setHeight, setWidth, setKind, touch: () => setTouches((count) => count + 1) })
   const definition = useMemo(() => buildDefinition(kind, rows), [kind, rows])
   const onFocusChange = useMemo(() => callback("onFocusChange"), [callback])
   const onSelect = useMemo(() => callback("onSelect"), [callback])
   return (
-    <div data-testid="frame" style={{ width }}>
+    <div data-testid="frame" data-touches={touches} style={{ width }}>
       <Chart
         definition={definition}
         height={height}
@@ -49,7 +51,11 @@ export const subjects: Subjects = {
         setData: (count, seed) => flushSync(() => handles.setRows(rowsOf(count ?? 0, seed ?? 1))),
         setHeight: (height) => flushSync(() => handles.setHeight(Number(height))),
         setWidth: (width) => flushSync(() => handles.setWidth(width as number | string)),
-        setKind: (kind) => flushSync(() => handles.setKind(String(kind) as Kind))
+        setKind: (kind) => flushSync(() => handles.setKind(String(kind) as Kind)),
+        touch: () => flushSync(() => handles.touch()),
+        setFont: (family) => {
+          root.querySelector<HTMLElement>('.ts-chart-surface')!.style.fontFamily = String(family)
+        }
       },
       unmount: () => reactRoot.unmount()
     }

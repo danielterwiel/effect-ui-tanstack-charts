@@ -37,6 +37,7 @@ export interface ChartCommonProps<TDatum = unknown, TXValue extends ChartValue =
   onFocusGroupChange?: (points: readonly ChartPoint<TDatum, TXValue, TYValue>[]) => void
   onSelect?: (point: ChartPoint<TDatum, TXValue, TYValue> | null) => void
   onRender?: (context: ChartRenderContext<TDatum, TXValue, TYValue>) => void
+  revision?: number
 }
 
 export type ChartProps<TDatum = unknown, TXValue extends ChartValue = ChartValue, TYValue extends ChartValue = ChartValue> =
@@ -66,7 +67,7 @@ const Surface = Mount.make(
   (node: unknown, args, changed) =>
     Effect.gen(function*() {
       const options = (next: typeof args): ChartHostOptions<any, any, any> => {
-        const { className, style: _style, ...rest } = next.props as AnyProps
+        const { className, style: _style, revision: _revision, ...rest } = next.props as AnyProps
         return { ...rest, className, idPrefix: (next.props as AnyProps).idPrefix ?? next.idPrefix } as ChartHostOptions<any, any, any>
       }
       const host = yield* Effect.acquireRelease(

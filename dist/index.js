@@ -35,7 +35,7 @@ var Surface = Mount.make("ChartSurface", { args: {
 	idPrefix: Schema.String
 } }, (node, args, changed) => Effect.gen(function* () {
 	const options = (next) => {
-		const { className, style: _style, ...rest } = next.props;
+		const { className, style: _style, revision: _revision, ...rest } = next.props;
 		return {
 			...rest,
 			className,

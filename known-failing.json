@@ -1,3 +1,58 @@
 {
-  "tests": []
+  "tests": [
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "server-renders a deterministic proportional size"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'aspect-ratio:2' cannot match, while the viewBox assertions before it pass."
+    },
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "derives proportional initial geometry from an explicit width"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'width:900px' cannot match, while the viewBox assertions before it pass."
+    },
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "falls back consistently for an invalid aspect ratio (0)"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass."
+    },
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "falls back consistently for an invalid aspect ratio (-2)"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass."
+    },
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "falls back consistently for an invalid aspect ratio (NaN)"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass."
+    },
+    {
+      "file": "test/Chart.test.tsx",
+      "titles": [
+        "React adapter",
+        "falls back consistently for an invalid aspect ratio (Infinity)"
+      ],
+      "class": "other",
+      "reason": "The client mount serializes the inline style as the browser does, with spaces, so the original's server-string assertion for 'height:320px' cannot match, while the viewBox assertions before it pass."
+    }
+  ]
 }

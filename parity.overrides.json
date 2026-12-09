@@ -34,7 +34,7 @@
         "React adapter"
       ],
       "test": "avoids a post-mount font read but refreshes typography on later updates",
-      "reason": "a render with equal props is not an update in Effect UI, so the second render passes a new onSelect closure; the expectations are unchanged"
+      "reason": "the second render bumps the revision prop, this port's documented way to ask for the re-layout that React does on every render; the expectations are unchanged"
     },
     {
       "kind": "not-exposed",
@@ -52,78 +52,6 @@
         "React adapter"
       ],
       "test": "keeps complete SSR markup and hydration identity in Strict Mode",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders the complete shared SVG renderer output",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders Canvas marks between SVG layers when a mark opts in",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders a deterministic proportional size",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "derives proportional initial geometry from an explicit width",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "falls back consistently for an invalid aspect ratio (%s)",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders an explicit SVG tab index",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders focus-disabled markup and hydrates it without replacing the SVG",
-      "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/Chart.test.tsx",
-      "describe": [
-        "React adapter"
-      ],
-      "test": "server-renders unique scoped resource IDs for sibling charts",
       "api": "server prerender and hydration of Chart (renderToString, hydrateRoot, the prerender path of RendererChartImplementation); the adapter renders on the client only"
     },
     {
@@ -187,7 +115,7 @@
         "React adapter"
       ],
       "test": "preserves the chart DOM when the definition is stable",
-      "reason": "createRoot and root.render become render and rerender; an equal re-render is not an update in Effect UI"
+      "reason": "createRoot and root.render become render and rerender; the second render bumps the revision prop so that an update with a stable definition really happens"
     },
     {
       "kind": "adapted",
@@ -226,6 +154,78 @@
       ],
       "test": "resolves every manifest entry",
       "reason": "the manifest is this package's, so the specifier is effect-ui-tanstack-charts; the check is the same"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders the complete shared SVG renderer output",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders a deterministic proportional size",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "derives proportional initial geometry from an explicit width",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders focus-disabled markup and hydrates it without replacing the SVG",
+      "reason": "the arrange step mounts on the client and re-renders in place where upstream hydrates; the tab index, the missing focus layer and the unchanged SVG are asserted as upstream does"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "falls back consistently for an invalid aspect ratio (%s)",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders Canvas marks between SVG layers when a mark opts in",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's, and canvas contexts are mocked as in the mixed-marks test"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders unique scoped resource IDs for sibling charts",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/Chart.test.tsx",
+      "describe": [
+        "React adapter"
+      ],
+      "test": "server-renders an explicit SVG tab index",
+      "reason": "the arrange step mounts the chart on the client in a detached container and reads container.innerHTML where upstream reads the renderToString output; every assert line is upstream's"
     }
   ]
 }

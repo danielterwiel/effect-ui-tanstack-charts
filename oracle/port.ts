@@ -10,13 +10,26 @@ const Message = UiSchema.TaggedEnum({
   SetRows: { rows: Schema.Any },
   SetHeight: { height: Schema.Number },
   SetWidth: { width: Schema.Union([Schema.Number, Schema.String]) },
-  SetKind: { kind: Schema.String }
+  SetKind: { kind: Schema.String },
+  Touch: {}
 })
+
+type Callback = (name: string) => (...args: ReadonlyArray<unknown>) => void
+
+const handlers = new WeakMap<object, { onFocusChange: (point: unknown) => void; onSelect: (point: unknown) => void }>()
+
+const handlersOf = (callback: Callback) => {
+  const known = handlers.get(callback)
+  if (known !== undefined) return known
+  const made = { onFocusChange: (point: unknown) => callback("onFocusChange")(pointOf(point)), onSelect: (point: unknown) => callback("onSelect")(pointOf(point)) }
+  handlers.set(callback, made)
+  return made
+}
 
 const Subject = Html.component({
   name: "OracleChart",
   props: Schema.Struct({ params: Schema.Any, callback: Schema.Any }),
-  model: Schema.Struct({ rows: Schema.Any, height: Schema.Number, width: Schema.Union([Schema.Number, Schema.String]), kind: Schema.String, definition: Schema.Any }),
+  model: Schema.Struct({ rows: Schema.Any, height: Schema.Number, width: Schema.Union([Schema.Number, Schema.String]), kind: Schema.String, definition: Schema.Any, touches: Schema.Number }),
   message: Message
 }).make({
   init: ($) => {
@@ -26,26 +39,28 @@ const Subject = Html.component({
       height: params.height ?? 240,
       width: params.width ?? 480,
       kind: params.kind,
-      definition: buildDefinition(params.kind, params.rows)
+      definition: buildDefinition(params.kind, params.rows),
+      touches: 0
     })
   },
   update: {
     SetRows: ($, { rows }) => $.evolve({ rows, definition: buildDefinition($.model.kind as Kind, rows as ReadonlyArray<Row>) }),
     SetHeight: ($, { height }) => $.evolve({ height }),
     SetWidth: ($, { width }) => $.evolve({ width }),
+    Touch: ($) => $.evolve({ touches: (count) => count + 1 }),
     SetKind: ($, { kind }) => $.evolve({ kind, definition: buildDefinition(kind as Kind, $.model.rows as ReadonlyArray<Row>) })
   },
   view: (h, model) => {
-    const callback = h.props.callback as (name: string) => (...args: ReadonlyArray<unknown>) => void
-    return h.div.attr("data-testid", "frame").style({ width: widthStyle(model.width) }).children(
+    const callback = h.props.callback as Callback
+    return h.div.attr("data-testid", "frame").attr("data-touches", String(model.touches)).style({ width: widthStyle(model.width) }).children(
       Chart(h, {
         key: "chart",
         props: {
           definition: model.definition as never,
           height: model.height,
           ariaLabel: "Chart",
-          onFocusChange: (point) => callback("onFocusChange")(pointOf(point)),
-          onSelect: (point) => callback("onSelect")(pointOf(point))
+          revision: model.touches,
+          ...handlersOf(callback)
         }
       })
     )
@@ -59,7 +74,7 @@ export const subjects: Subjects = {
       BrowserHost.mountEffect(Subject, { params, callback }, root, { head: false }).pipe(Scope.provide(scope))
     )
     const drain = () => new Promise<void>((resolve) => queueMicrotask(resolve))
-    const send = async (message: ReturnType<typeof Message.SetRows> | ReturnType<typeof Message.SetHeight> | ReturnType<typeof Message.SetWidth> | ReturnType<typeof Message.SetKind>) => {
+    const send = async (message: ReturnType<typeof Message.SetRows> | ReturnType<typeof Message.SetHeight> | ReturnType<typeof Message.SetWidth> | ReturnType<typeof Message.SetKind> | ReturnType<typeof Message.Touch>) => {
       mounted.send(message)
       await drain()
     }
@@ -68,7 +83,11 @@ export const subjects: Subjects = {
         setData: (count: Json = 0, seed: Json = 1) => send(Message.SetRows({ rows: makeRows(Number(count), Number(seed)) })),
         setHeight: (height: Json = 0) => send(Message.SetHeight({ height: Number(height) })),
         setWidth: (width: Json = 0) => send(Message.SetWidth({ width: width as number | string })),
-        setKind: (kind: Json = "spark") => send(Message.SetKind({ kind: String(kind) }))
+        setKind: (kind: Json = "spark") => send(Message.SetKind({ kind: String(kind) })),
+        touch: () => send(Message.Touch()),
+        setFont: (family: Json = "") => {
+          root.querySelector<HTMLElement>(".ts-chart-surface")!.style.fontFamily = String(family)
+        }
       },
       unmount: () => Effect.runPromise(Scope.close(scope, Exit.void))
     }

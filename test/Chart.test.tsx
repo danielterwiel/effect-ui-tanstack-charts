@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { Effect, Schema } from 'effect'
 import { Component, Mount } from 'effect/ui'
 import { Html } from 'effect/ui/html'
-import { act, render } from '@testing-library/react'
-import { defineChart, dot, lineY } from '@tanstack/charts'
+import { act, drain, render } from '@testing-library/react'
+import { areaY, defineChart, dot, lineY } from '@tanstack/charts'
 import type {
   ChartDefinition,
   ChartInteractionController,
@@ -74,6 +74,13 @@ const broadFocusDefinition = defineChart(definition, {
 const focusDisabledDefinition = defineChart(definition, { focus: false })
 void widenedDefinition
 void focusDisabledDefinition
+
+const mountHtml = (chart: ReturnType<typeof render>['rerender'] extends (n: infer N) => void ? N : never): string => {
+  const target = document.createElement('div')
+  render(chart as never, { container: target })
+  drain()
+  return target.innerHTML
+}
 
 describe('React adapter', () => {
   it('positions framework tick content from resolved layout across size and direction changes', async () => {
@@ -199,17 +206,17 @@ describe('React adapter', () => {
         }
         return original(element)
       })
-    const chart = (onSelect: () => void) => (
+    const chart = (revision: number) => (
       <Chart
         definition={definition}
         renderSvg={serialize}
         width={480}
         height={260}
         ariaLabel="Revenue"
-        onSelect={onSelect}
+        revision={revision}
       />
     )
-    const root = render(chart(() => {}), { container: target })
+    const root = render(chart(0), { container: target })
     try {
       await act(async () => {})
       expect(reads.length).toBeGreaterThan(0)
@@ -217,7 +224,7 @@ describe('React adapter', () => {
       expect(serialize).toHaveBeenCalledTimes(1)
       const surface = target.querySelector<HTMLElement>('.ts-chart-surface')!
       surface.style.fontFamily = 'monospace'
-      await act(async () => root.rerender(chart(() => {})))
+      await act(async () => root.rerender(chart(1)))
       expect(reads).toContain(true)
       expect(serialize).toHaveBeenCalledTimes(2)
     } finally {
@@ -225,6 +232,180 @@ describe('React adapter', () => {
       spy.mockRestore()
       target.remove()
     }
+  })
+
+  it('server-renders the complete shared SVG renderer output', () => {
+    const html = mountHtml(
+      <Chart
+        definition={definition}
+        width={480}
+        height={260}
+        ariaLabel="Revenue"
+        ariaDescription="Monthly revenue"
+      />,
+    )
+
+    expect(html).toContain('class="ts-chart-host"')
+    expect(html).toContain('class="ts-chart"')
+    expect(html).toContain('aria-label="Revenue"')
+    expect(html).toContain('<desc>Monthly revenue</desc>')
+    expect(html).toContain('<path')
+  })
+
+  it('server-renders Canvas marks between SVG layers when a mark opts in', () => {
+    const getContext = mockCanvasContexts()
+    const html = mountHtml(
+      <Chart
+        definition={mixedDefinition}
+        width={480}
+        height={260}
+        ariaLabel="Mixed revenue"
+      />,
+    )
+    getContext.mockRestore()
+
+    expect(html).toContain('class="ts-chart ts-chart-layers"')
+    expect(html).toContain('ts-chart-canvas__scene')
+    expect(html).toContain('data-ts-key="svg-points"')
+    expect(html).not.toContain('data-ts-key="canvas-revenue"')
+  })
+
+  it('server-renders a deterministic proportional size', () => {
+    const html = mountHtml(
+      <Chart
+        definition={definition}
+        initialWidth={480}
+        aspectRatio={2}
+        ariaLabel="Revenue"
+      />,
+    )
+
+    expect(html).toContain('viewBox="0 0 480 240"')
+    expect(html).toContain('aspect-ratio:2')
+    expect(html).not.toContain('aspect-ratio:2px')
+  })
+
+  it('derives proportional initial geometry from an explicit width', () => {
+    const html = mountHtml(
+      <Chart
+        definition={definition}
+        width={900}
+        initialWidth={480}
+        aspectRatio={3}
+        ariaLabel="Revenue"
+      />,
+    )
+
+    expect(html).toContain('viewBox="0 0 900 300"')
+    expect(html).toContain('width:900px')
+    expect(html).toContain('aspect-ratio:3')
+    expect(html).not.toContain('aspect-ratio:3px')
+  })
+
+  it.each([0, -2, Number.NaN, Number.POSITIVE_INFINITY])(
+    'falls back consistently for an invalid aspect ratio (%s)',
+    (aspectRatio) => {
+      const html = mountHtml(
+        <Chart
+          definition={definition}
+          width={480}
+          aspectRatio={aspectRatio}
+          ariaLabel="Revenue"
+        />,
+      )
+
+      expect(html).toContain('viewBox="0 0 480 320"')
+      expect(html).toContain('height:320px')
+      expect(html).not.toContain('aspect-ratio')
+    },
+  )
+
+  it('server-renders an explicit SVG tab index', () => {
+    const html = mountHtml(
+      <Chart
+        definition={definition}
+        width={480}
+        height={260}
+        ariaLabel="Revenue"
+        tabIndex={4}
+      />,
+    )
+
+    expect(html).toContain('tabindex="4"')
+  })
+
+  it('server-renders focus-disabled markup and hydrates it without replacing the SVG', async () => {
+    const chart = (
+      <Chart
+        definition={focusDisabledDefinition}
+        width={480}
+        height={260}
+        ariaLabel="Static revenue"
+        tabIndex={4}
+      />
+    )
+    const target = document.createElement('div')
+    const root = render(chart, { container: target })
+    await act(async () => {})
+    const serverSvg = target.querySelector('svg')
+
+    expect(serverSvg?.getAttribute('tabindex')).toBe('-1')
+    expect(serverSvg?.querySelector('[data-ts-focus-layer]')).toBeNull()
+
+    await act(async () => {
+      root.rerender(chart)
+    })
+
+    expect(target.querySelector('svg')).toBe(serverSvg)
+    expect(serverSvg?.getAttribute('tabindex')).toBe('-1')
+    expect(serverSvg?.querySelector('[data-ts-focus-layer]')).toBeNull()
+    await act(async () => root.unmount())
+  })
+
+  it('server-renders unique scoped resource IDs for sibling charts', () => {
+    const gradientDefinition = defineChart({
+      marks: [areaY([1, 3, 2], { fill: 'url(#fill)' })],
+      scales: {
+        x: { scale: scaleLinear().domain([0, 2]) },
+        y: { scale: scaleLinear().domain([0, 3]) },
+      },
+
+      gradients: [
+        {
+          id: 'fill',
+          stops: [
+            { offset: 0, color: 'red' },
+            { offset: 1, color: 'blue' },
+          ],
+        },
+      ],
+    })
+    const html = mountHtml(
+      <>
+        <Chart
+          definition={gradientDefinition}
+          renderSvg={renderChartSvgWithResources}
+          width={480}
+          height={260}
+          ariaLabel="First"
+        />
+        <Chart
+          definition={gradientDefinition}
+          renderSvg={renderChartSvgWithResources}
+          width={480}
+          height={260}
+          ariaLabel="Second"
+        />
+      </>,
+    )
+    const ids = [...html.matchAll(/<linearGradient[^>]+id="([^"]+)"/g)].map(
+      (match) => match[1],
+    )
+
+    expect(ids).toHaveLength(2)
+    expect(new Set(ids).size).toBe(2)
+    expect(html).toContain(`fill="url(#${ids[0]})"`)
+    expect(html).toContain(`fill="url(#${ids[1]})"`)
   })
 
   it('bridges pointer focus to the original datum', async () => {
@@ -376,6 +557,7 @@ describe('React adapter', () => {
         width={480}
         height={260}
         ariaLabel="Revenue"
+        revision={0}
       />,
       { container: target },
     )
@@ -389,6 +571,7 @@ describe('React adapter', () => {
           width={480}
           height={260}
           ariaLabel="Revenue"
+          revision={1}
         />,
       )
     })

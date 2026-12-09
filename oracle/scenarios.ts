@@ -111,6 +111,14 @@ const changes: ReadonlyArray<Scenario> = [
     steps: [move(120, 100), call("setData", 14, 4), call("setData", 6, 2), move(30, 0), call("setData", 30, 9)]
   },
   {
+    name: "a parent render with every chart prop stable re-lays-out after a font change",
+    subject: "chart",
+    params: { kind: "line", rows: rows(14), ...sizes.line },
+    viewport,
+    probes,
+    steps: [call("setFont", "monospace"), call("touch"), call("touch"), call("setFont", "serif"), call("touch")]
+  },
+  {
     name: "viewport resize with a fluid frame",
     subject: "chart",
     params: { kind: "line", rows: rows(14), height: 240, width: "100%" },

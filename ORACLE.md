@@ -1,14 +1,14 @@
 # Oracle: the React original against the port
 
-Written by `bun run oracle --seed 7`. Both sides run in Chromium 156.0.8078.4, each in its own page, and are compared after mount and after every step.
+Written by `bun run oracle`. Both sides run in Chromium 156.0.8078.4, each in its own page, and are compared after mount and after every step.
 
 Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 44 |
+| Scenarios hand-written | 45 |
 | Scenarios generated (sequences run, shrinking included) | 120 |
-| Steps compared | 751 |
+| Steps compared | 784 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -71,6 +71,7 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | area height and width changes | `chart` | real | 6 | 6 | equal |
 | kind switches keep the chart element | `chart` | real | 4 | 4 | equal |
 | data change while the pointer rests on the plot | `chart` | real | 5 | 5 | equal |
+| a parent render with every chart prop stable re-lays-out after a font change | `chart` | real | 5 | 5 | equal |
 | viewport resize with a fluid frame | `chart` | real | 4 | 4 | equal |
 | bar chart fluid frame at a narrow width | `chart` | real | 2 | 2 | equal |
 
@@ -80,7 +81,7 @@ Sequences are drawn with fast-check from the steps the repository lists. A faili
 
 | Scenario | Subject | Clock | Seed | Sequences asked | Sequences run | Longest | Steps compared | Shrinks | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| generated sequences on a spark chart | `chart` | real | 7 | 30 | 30 | 9 | 144 | 0 | equal |
-| generated sequences on a bar chart | `chart` | real | 7 | 30 | 30 | 9 | 144 | 0 | equal |
-| generated sequences on a line chart | `chart` | real | 7 | 30 | 30 | 9 | 144 | 0 | equal |
-| generated sequences on a area chart | `chart` | real | 7 | 30 | 30 | 9 | 144 | 0 | equal |
+| generated sequences on a spark chart | `chart` | real | 20261208 | 30 | 30 | 9 | 151 | 0 | equal |
+| generated sequences on a bar chart | `chart` | real | 20261208 | 30 | 30 | 9 | 151 | 0 | equal |
+| generated sequences on a line chart | `chart` | real | 20261208 | 30 | 30 | 9 | 151 | 0 | equal |
+| generated sequences on a area chart | `chart` | real | 20261208 | 30 | 30 | 9 | 151 | 0 | equal |

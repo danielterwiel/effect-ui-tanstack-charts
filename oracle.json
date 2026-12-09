@@ -353,6 +353,14 @@
       "mismatch": null
     },
     {
+      "name": "a parent render with every chart prop stable re-lays-out after a font change",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
       "name": "viewport resize with a fluid frame",
       "subject": "chart",
       "clock": "real",
@@ -374,12 +382,12 @@
       "name": "generated sequences on a spark chart",
       "subject": "chart",
       "clock": "real",
-      "seed": 7,
+      "seed": 20261208,
       "path": null,
       "sequencesRequested": 30,
       "sequencesRun": 30,
       "longestSequence": 9,
-      "stepsCompared": 144,
+      "stepsCompared": 151,
       "shrinks": 0,
       "counterexample": null,
       "mismatch": null
@@ -388,12 +396,12 @@
       "name": "generated sequences on a bar chart",
       "subject": "chart",
       "clock": "real",
-      "seed": 7,
+      "seed": 20261208,
       "path": null,
       "sequencesRequested": 30,
       "sequencesRun": 30,
       "longestSequence": 9,
-      "stepsCompared": 144,
+      "stepsCompared": 151,
       "shrinks": 0,
       "counterexample": null,
       "mismatch": null
@@ -402,12 +410,12 @@
       "name": "generated sequences on a line chart",
       "subject": "chart",
       "clock": "real",
-      "seed": 7,
+      "seed": 20261208,
       "path": null,
       "sequencesRequested": 30,
       "sequencesRun": 30,
       "longestSequence": 9,
-      "stepsCompared": 144,
+      "stepsCompared": 151,
       "shrinks": 0,
       "counterexample": null,
       "mismatch": null
@@ -416,12 +424,12 @@
       "name": "generated sequences on a area chart",
       "subject": "chart",
       "clock": "real",
-      "seed": 7,
+      "seed": 20261208,
       "path": null,
       "sequencesRequested": 30,
       "sequencesRun": 30,
       "longestSequence": 9,
-      "stepsCompared": 144,
+      "stepsCompared": 151,
       "shrinks": 0,
       "counterexample": null,
       "mismatch": null
@@ -429,9 +437,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 44,
+    "handWritten": 45,
     "generatedSequences": 120,
-    "stepsCompared": 751,
+    "stepsCompared": 784,
     "mismatches": 0
   }
 }
