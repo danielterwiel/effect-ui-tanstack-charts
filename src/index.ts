@@ -67,8 +67,8 @@ const Surface = Mount.make(
   (node: unknown, args, changed) =>
     Effect.gen(function*() {
       const options = (next: typeof args): ChartHostOptions<any, any, any> => {
-        const { className, style: _style, revision: _revision, ...rest } = next.props as AnyProps
-        return { ...rest, className, idPrefix: (next.props as AnyProps).idPrefix ?? next.idPrefix } as ChartHostOptions<any, any, any>
+        const { className: _className, style: _style, revision: _revision, ...rest } = next.props as AnyProps
+        return { ...rest, idPrefix: (next.props as AnyProps).idPrefix ?? next.idPrefix } as ChartHostOptions<any, any, any>
       }
       const host = yield* Effect.acquireRelease(
         Effect.sync(() => mountChart(node as HTMLElement, options(args))),

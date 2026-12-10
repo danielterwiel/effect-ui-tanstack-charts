@@ -12,7 +12,19 @@ export interface Row {
 
 export type Kind = "spark" | "bar" | "line" | "area"
 
+export interface Extras {
+  readonly className?: string
+  readonly ariaDescription?: string
+  readonly aspectRatio?: number
+  readonly initialWidth?: number
+  readonly tabIndex?: number
+  readonly idPrefix?: string
+}
+
+export const sizeOf = (height: number, extras: Extras) => (extras.aspectRatio === undefined ? { height } : {})
+
 export interface ChartParams {
+  readonly extras?: Extras
   readonly kind: Kind
   readonly rows: ReadonlyArray<Row>
   readonly height?: number

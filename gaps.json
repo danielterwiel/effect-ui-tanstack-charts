@@ -1,5 +1,5 @@
 {
-  "run": "1da274e5bdfa",
+  "run": "2381d20a00d6",
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -14,10 +14,10 @@
       "skipped": 0
     }
   ],
-  "total": 76,
-  "killed": 65,
+  "total": 75,
+  "killed": 64,
   "outcomes": {
-    "killed": 65,
+    "killed": 64,
     "survived": 10,
     "unreached": 1
   },
@@ -56,7 +56,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M39",
+      "id": "index.ts:M38",
       "source": "src/index.ts",
       "line": 78,
       "function": "Surface",
@@ -67,7 +67,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M43",
+      "id": "index.ts:M42",
       "source": "src/index.ts",
       "line": 88,
       "function": "ChartComponent",
@@ -78,7 +78,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M44",
+      "id": "index.ts:M43",
       "source": "src/index.ts",
       "line": 89,
       "function": "ChartComponent",
@@ -89,7 +89,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M45",
+      "id": "index.ts:M44",
       "source": "src/index.ts",
       "line": 90,
       "function": "ChartComponent",
@@ -100,7 +100,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M47",
+      "id": "index.ts:M46",
       "source": "src/index.ts",
       "line": 93,
       "function": "init",
@@ -111,7 +111,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M48",
+      "id": "index.ts:M47",
       "source": "src/index.ts",
       "line": 94,
       "function": "init",
@@ -122,7 +122,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M49",
+      "id": "index.ts:M48",
       "source": "src/index.ts",
       "line": 94,
       "function": "init",
@@ -133,7 +133,7 @@
       "detail": null
     },
     {
-      "id": "index.ts:M52",
+      "id": "index.ts:M51",
       "source": "src/index.ts",
       "line": 100,
       "function": "update",

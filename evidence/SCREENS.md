@@ -7,7 +7,7 @@ Result: **PASS**
 | Measure | Value |
 | --- | --- |
 | Screenshot pairs | 9 |
-| Worst difference | 0.0004% (line after a click and a hover elsewhere) |
+| Worst difference | 0.00% (initial) |
 | Pairs over their allowance | 0 |
 
 ## Pairs
@@ -22,7 +22,7 @@ Result: **PASS**
 | bars focused then cleared | 640x760 | 0 | 0.00% | 0.15%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 1 of 19 runs and the port in 1 of 19 (694 pixels in two gridline rows, 14 levels at most each); original against port in the same run: 0 of 20 | identical |
 | area clicked | 640x760 | 0 | 0.00% | 0% | identical |
 | narrow viewport | 360x900 | 0 | 0.00% | 0% | identical |
-| line after a click and a hover elsewhere | 640x760 | 2 | 0.0004% | 0.0005%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 6 of 19 runs and the port in 7 of 19 (2 pixels, 2 levels at most each) | within the allowance |
+| line after a click and a hover elsewhere | 640x760 | 0 | 0.00% | 0.0005%: Chromium noise, measured in 20 separate sessions per side: the original differs from its own first run in 6 of 19 runs and the port in 7 of 19 (2 pixels, 2 levels at most each) | identical |
 
 ## Images
 

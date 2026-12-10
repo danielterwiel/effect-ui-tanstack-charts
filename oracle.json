@@ -361,6 +361,30 @@
       "mismatch": null
     },
     {
+      "name": "a caller's class at the mount, changed and taken away",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "description, tab index and id prefix given, changed and taken away",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "aspect ratio and initial width in place of a height",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
       "name": "viewport resize with a fluid frame",
       "subject": "chart",
       "clock": "real",
@@ -437,9 +461,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 45,
+    "handWritten": 48,
     "generatedSequences": 120,
-    "stepsCompared": 784,
+    "stepsCompared": 796,
     "mismatches": 0
   }
 }

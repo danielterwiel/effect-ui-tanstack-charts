@@ -96,6 +96,16 @@ describe('Chart surface (tests of this port)', () => {
     expect(host.style.position).toBe('relative')
   })
 
+  it('keeps the caller class name off the SVG, at the mount and after an update', async () => {
+    const { container, rerender } = await draw({ className: 'mine' })
+    const classOf = (selector: string) => container.querySelector(selector)?.getAttribute('class')
+    expect(classOf('svg')).toBe('ts-chart')
+    rerender(<Chart definition={definition} ariaLabel="Revenue" className="yours" />)
+    await act(async () => {})
+    expect(classOf('.ts-chart-host')).toBe('ts-chart-host yours')
+    expect(classOf('svg')).toBe('ts-chart')
+  })
+
   it('gives sibling charts different resource ids', async () => {
     const gradientDefinition = defineChart({
       marks: [areaY([1, 3, 2], { fill: 'url(#fill)' })],

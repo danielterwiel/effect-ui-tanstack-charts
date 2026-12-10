@@ -11,10 +11,11 @@ export const shows = async (page: Page): Promise<string> => {
   assert.equal(paths[0]?.getAttribute("d")?.split("L").length, 3)
   assert.equal(svg.querySelector("[data-ts-focus-layer] circle"), null)
 
-  svg.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }))
+  const marked = () => Array.from(svg.querySelectorAll("[data-ts-focus-layer] circle"), (mark) => mark.getAttribute("data-ts-key")?.split(":").pop()).join()
+  svg.focus()
+  await page.until("the focus mark on the first point", () => (marked() === "jan" ? svg : null))
 
-  const mark = await page.until("the focus mark", () => svg.querySelector("[data-ts-focus-layer] circle"))
-  assert.match(mark.getAttribute("data-ts-key") ?? "", /:jan$/)
-  assert.equal(svg.querySelectorAll("[data-ts-focus-layer] circle").length, 1)
-  return "a line chart of three points in a 480 by 240 frame labelled \"Revenue by month\", and, after an arrow key, one focus mark on the first point, \"jan\""
+  svg.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }))
+  await page.until("the focus mark on the second point", () => (marked() === "feb" ? svg : null))
+  return "a line chart of three points in a 480 by 240 frame labelled \"Revenue by month\", one focus mark on the first point, \"jan\", when the chart gets the focus, and that mark on \"feb\" after the right arrow key"
 }

@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 12,
+    "extraPortTests": 15,
     "pairedUpstreamLines": 1283,
     "pairedUnchangedLines": 536,
     "problems": 0
@@ -719,12 +719,16 @@
   "supportFiles": [],
   "portOnlyFiles": [
     {
+      "file": "test/early-window.test.ts",
+      "tests": 2
+    },
+    {
       "file": "test/production.smoke.test.ts",
       "tests": 1
     },
     {
       "file": "test/surface.test.tsx",
-      "tests": 9
+      "tests": 10
     },
     {
       "file": "test/types.test.ts",

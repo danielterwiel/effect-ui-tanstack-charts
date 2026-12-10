@@ -20,7 +20,7 @@ npm install @danielterwiel/effect-ui-tanstack-charts effect@4.2.1
 bun add @danielterwiel/effect-ui-tanstack-charts effect@4.2.1
 ```
 
-ESM only. Besides the `effect` peer, a consumer gets one dependency, `@tanstack/charts` 1.5.0, pinned exactly and used unchanged. The package re-exports the names a chart definition needs from it, so most apps import from this package alone.
+ESM only. Besides the `effect` peer, this package has one direct dependency, `@tanstack/charts` 1.5.0, pinned exactly and used unchanged; with what the core itself depends on (`d3-*` and their types) the install line above puts 45 packages in an empty project. The package re-exports the names a chart definition needs from it, so most apps import from this package alone.
 
 ## Usage
 
@@ -63,9 +63,9 @@ if (root !== null) {
 }
 ```
 
-This is a whole entry file for a page that has an element with the id `root`. It draws a line chart of three points in a 480 by 240 frame, labelled "Revenue by month"; an arrow key on the chart puts the focus mark on its first point, "jan".
+This is a whole entry file for a page that has an element with the id `root`. It draws a line chart of three points in a 480 by 240 frame, labelled "Revenue by month"; focusing the chart puts the focus mark on its first point, "jan", and the right arrow key moves it to "feb".
 
-The block above is tested as it stands: `scripts/readme-example.test.ts`, part of `bun run check`, reads it from this file, compiles it against the declarations the package ships, runs it against the built package imported by its name, sends the key and looks for the mark.
+The block above is tested as it stands: `scripts/readme-example.test.ts`, part of `bun run check`, reads it from this file, compiles it against the declarations the package ships, runs it against the built package imported by its name, focuses the chart, sends the key and looks for the mark after each.
 
 ## Exposed surface
 
@@ -90,6 +90,7 @@ Not exposed, by choice: server rendering and hydration of `Chart` (React's `rend
 - `definition` is compared by reference (marked with `Equal.byReferenceUnsafe`), as React compares it; every other prop is compared as Effect UI compares props.
 - The type tests that sit in an `if (false)` block of the upstream file are not kept in `test/Chart.test.tsx`: the JSX harness cannot take type arguments. `test/types.test.ts` holds the equivalent for `Chart(h, { props })`.
 - Server rendering and hydration are not available (see "Exposed surface"). A client mount serializes the inline style of the host as the browser does (`aspect-ratio: 2 / 1`), where React's server string is `aspect-ratio:2`; this is why 3 upstream tests are on the ledger of known failures below.
+- Several prop changes in one task reach the core as one update (`onRender` once); React does the same when it batches them, and with a synchronous commit for each it calls `onRender` for each. The drawn result is equal.
 - Speed and size, medians of 12 runs in Chromium with a 10,000-point line chart: first mount 23.8 ms against 23.1 ms for React (1.03x, slower); 200 data updates 1,662.1 ms against 1,684.6 ms (0.99x); a minimal consumer bundle of 94.6 kB gzip against 89.8 kB (1.05x, larger); long tasks equal ([BENCH.md][bench]).
 
 ## How it was verified
@@ -99,10 +100,10 @@ The package was checked against `@tanstack/charts/react` 1.5.0 on React 19.2.8, 
 | Check | Result | Report | Command | Clock |
 | --- | --- | --- | --- | --- |
 | Upstream's own tests of the React entry, copied byte for byte and adapted to a client mount (29 tests in 4 files) | 16 adapted, 1 not-applicable, 12 not-exposed, 0 missing; **3 upstream tests fail and are on the ledger of known failures below** (6 rows, as one of the 3 is a table of 4 cases). The unchanged share of upstream's lines is 41.8% (536 of 1,283), because the arrange step of every adapted test differs (a harness `render` where React uses `createRoot` and `act`) | [PARITY.md][parity] | `bun run check` | Fake timers in jsdom |
-| Tests of this repository: `test/surface.test.tsx`, `test/types.test.ts` and `test/production.smoke.test.ts` (12 tests), the tooling's own tests and the usage example | `bun run check` runs 390 tests in all: 384 pass, 6 fail (the ledger rows), 0 are skipped | [PARITY.md][parity] | `bun run check` | Fake timers in jsdom |
-| The React original and this package side by side in Chromium, compared after the mount and after every step: tags, every attribute, classes, inline styles, text, focus, every callback with its arguments, return values and uncaught errors | 45 hand-written scenarios and 120 generated sequences, 784 steps compared, 0 mismatches | [ORACLE.md][oracle] | `bun run oracle` | Real |
-| Laws over generated histories (host class and inline layout, SVG size, redraw on a new definition object, resource ids, cleanup on removal), and mutants of `src/index.ts` against those laws | 5 laws with 5 models, 43 of 43 tests pass; the laws reject 65 of 76 mutants (85.5%) and let 11 through | [LAWS.md][laws], [GAPS.md][gaps] | `bun run laws`, `bun run gap` | Fake timers in jsdom |
-| Screenshots of both at the same 9 states, compared pixel by pixel | 6 pairs identical in every run; 3 states carry a stated allowance for Chromium's own noise (below); the worst difference is 0.0004%; 13 runs in a row pass | [evidence/SCREENS.md][screens] | `bun run screens` | Real, read once the page is still |
+| Tests of this repository: `test/surface.test.tsx`, `test/early-window.test.ts`, `test/types.test.ts`, `test/exports.test.ts` and `test/production.smoke.test.ts` (22 tests), the tooling's own tests and the usage example | `bun run check` runs 396 tests in all: 390 pass, 6 fail (the ledger rows), 0 are skipped | [PARITY.md][parity] | `bun run check` | Fake timers in jsdom |
+| The React original and this package side by side in Chromium, compared after the mount and after every step: tags, every attribute, classes, inline styles, text, focus, every callback with its arguments, return values and uncaught errors. The scenarios set `definition`, `ariaLabel`, `height`, `className`, `ariaDescription`, `aspectRatio`, `initialWidth`, `tabIndex`, `idPrefix`, `onFocusChange` and `onSelect` | 48 hand-written scenarios and 120 generated sequences, 796 steps compared, 0 mismatches | [ORACLE.md][oracle] | `bun run oracle` | Real |
+| Laws over generated histories (host class and inline layout, SVG size, redraw on a new definition object, resource ids, cleanup on removal), and mutants of `src/index.ts` against those laws | 5 laws with 5 models, 43 of 43 tests pass; the laws reject 64 of 75 mutants (85.3%) and let 11 through | [LAWS.md][laws], [GAPS.md][gaps] | `bun run laws`, `bun run gap` | Fake timers in jsdom |
+| Screenshots of both at the same 9 states, compared pixel by pixel | 6 pairs identical in every run; 3 states carry a stated allowance for Chromium's own noise (below); the worst difference is 0.00% in the last run and was 0.0004% in the one before; 13 runs in a row pass | [evidence/SCREENS.md][screens] | `bun run screens` | Real, read once the page is still |
 | Speed and bundle size of both | see "Known differences from the React entry" | [BENCH.md][bench] | `bun run bench` | Real |
 | The usage example of this file | compiles and runs against the built package (see "Usage"). The packed package was also installed with npm into an empty project, beside `effect` 4.2.1, and the example was run there from the README inside the package | none | `bun run check` | Real, in jsdom |
 
@@ -124,7 +125,7 @@ The original differs from itself in the same places as the port does, so the all
 
 ### What the laws leave out
 
-The binding holds no state of its own: the model is `null`, and the only handle (the core's host) lives inside the mount and is destroyed by its release, so there is no state machine to model. The laws state what the binding does with its props, and `bun run gap` mutates `src/index.ts` in 76 small ways: 65 are killed, 11 survive. The 11 are Schema declarations that Effect UI reads for types only, the empty `update` and the `$.set(null)` of a component with no state, the mount's final `Component.noop` (unreachable: the body waits on its change stream until the element goes), a skipped `undefined` style value, and the `Equal.byReferenceUnsafe` mark in `init`, whose only effect is to skip a deep comparison of a large definition (a cost, not a behaviour). No surviving mutant concerns `revision`; it is covered by two adapted upstream tests and a scenario of the comparison.
+The binding holds no state of its own: the model is `null`, and the only handle (the core's host) lives inside the mount and is destroyed by its release, so there is no state machine to model. The laws state what the binding does with its props, and `bun run gap` mutates `src/index.ts` in 75 small ways: 64 are killed, 11 survive. The 11 are Schema declarations that Effect UI reads for types only, the empty `update` and the `$.set(null)` of a component with no state, the mount's final `Component.noop` (unreachable: the body waits on its change stream until the element goes), a skipped `undefined` style value, and the `Equal.byReferenceUnsafe` mark in `init`, whose only effect is to skip a deep comparison of a large definition (a cost, not a behaviour). No surviving mutant concerns `revision`; it is covered by two adapted upstream tests and a scenario of the comparison.
 
 ### What an independent review found
 
@@ -134,12 +135,16 @@ The finished package was reviewed from a fresh clone, with scenarios of the revi
 - Fixed: two adapted tests passed a new closure on the second render, so they proved "a changed prop refreshes typography" rather than upstream's "an equal re-render refreshes typography". They now bump `revision`, with expectations unchanged.
 - Fixed: server-render tests whose premise (geometry, tab index, ids, markup) a client mount also has were `not-exposed`; eight are now adapted as client mounts; three of those fail for the reason above and are on the ledger.
 - Fixed: the screenshot comparison failed in one run of three on 2 pixels of Chromium's own noise. The three states now carry a measured allowance (below).
+- Fixed: `className` was put on the SVG as well as on the host, where the React entry puts it on the host only, so a caller's padding, border and background were drawn twice. A test and a scenario of the comparison now read the class of the SVG.
+- Fixed: the sentence about what the usage example shows was true of the test and not of a browser, where the chart has the focus before a key reaches it.
+- Checked, nothing lost: props that change between the mount and the first task after it all reach the chart (`test/early-window.test.ts`).
 - Noted, nothing to fix: `definition` by reference, equal props and in-place mutation behave the same on both sides in every case the review tried; hover, resize and removal leave no listener, timer or observer behind in the adapter.
 
 ### What is not proven
 
 - No version of `effect` other than 4.2.1 was tried, and no version of `@tanstack/charts` other than 1.5.0.
 - Every browser check ran in Chromium only.
+- The comparison in Chromium does not set `width`, `style`, `renderSvg`, `measureText`, `onFocusGroupChange` or `onRender`; `width`, `style`, `renderSvg` and `onRender` are covered by the tests in jsdom.
 - Whether a web font that finishes loading is handled alike on both sides was not tested; both share the core's `FontFaceSet loadingdone` listener.
 - Server rendering and hydration are not available and not tested.
 - The 0.15% allowance for one screenshot state is a tolerance, not a proof of identical pixels; its cause (Chromium's raster of thin lines) is inferred from the positions of the pixels, and was not reproduced in isolation.

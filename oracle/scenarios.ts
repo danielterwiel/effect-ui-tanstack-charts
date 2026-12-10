@@ -119,6 +119,30 @@ const changes: ReadonlyArray<Scenario> = [
     steps: [call("setFont", "monospace"), call("touch"), call("touch"), call("setFont", "serif"), call("touch")]
   },
   {
+    name: "a caller's class at the mount, changed and taken away",
+    subject: "chart",
+    params: { kind: "line", rows: rows(14), ...sizes.line, extras: { className: "card" } },
+    viewport,
+    probes,
+    steps: [call("setData", 6, 2), call("setExtras", { className: "card wide" }), call("setExtras", {}), call("setExtras", { className: "late" })]
+  },
+  {
+    name: "description, tab index and id prefix given, changed and taken away",
+    subject: "chart",
+    params: { kind: "line", rows: rows(14), ...sizes.line, extras: { ariaDescription: "Fourteen days", tabIndex: 3, idPrefix: "mine" } },
+    viewport,
+    probes,
+    steps: [call("setExtras", { ariaDescription: "Two weeks", tabIndex: -1, idPrefix: "yours" }), { type: "focus", target: svg }, key("ArrowRight"), call("setExtras", {})]
+  },
+  {
+    name: "aspect ratio and initial width in place of a height",
+    subject: "chart",
+    params: { kind: "bar", rows: rows(8), width: 400, extras: { aspectRatio: 2, initialWidth: 300 } },
+    viewport,
+    probes,
+    steps: [call("setExtras", { aspectRatio: 4 }), call("setWidth", 600), call("setExtras", { aspectRatio: 0 }), call("setExtras", {})]
+  },
+  {
     name: "viewport resize with a fluid frame",
     subject: "chart",
     params: { kind: "line", rows: rows(14), height: 240, width: "100%" },

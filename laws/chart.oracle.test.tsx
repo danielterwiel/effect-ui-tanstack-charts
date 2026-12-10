@@ -82,7 +82,7 @@ const expectedShown = (given: number | undefined, input: Frame): Shown => {
     viewBox: `0 0 ${width} ${height}`,
     dots: input.rows,
     tabIndex: String(input.tabIndex ?? 0),
-    svgClass: input.className === undefined ? "ts-chart" : `ts-chart ${input.className}`,
+    svgClass: "ts-chart",
     marginTop: styleOf(input.style)?.marginTop === undefined ? "" : `${styleOf(input.style)?.marginTop}px`,
     opacity: String(styleOf(input.style)?.opacity ?? ""),
     zIndex: String(styleOf(input.style)?.zIndex ?? ""),
