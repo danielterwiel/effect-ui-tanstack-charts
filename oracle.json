@@ -369,6 +369,14 @@
       "mismatch": null
     },
     {
+      "name": "a caller's style with bare numbers, vendor names and custom properties, changed and taken away",
+      "subject": "chart",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
       "name": "description, tab index and id prefix given, changed and taken away",
       "subject": "chart",
       "clock": "real",
@@ -461,9 +469,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 48,
+    "handWritten": 49,
     "generatedSequences": 120,
-    "stepsCompared": 796,
+    "stepsCompared": 798,
     "mismatches": 0
   }
 }

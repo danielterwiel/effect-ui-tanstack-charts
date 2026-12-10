@@ -37,7 +37,3 @@ Result: **PASS**
 | area clicked | ![original](area-clicked.original.png) | ![port](area-clicked.port.png) | ![difference](area-clicked.diff.png) |
 | narrow viewport | ![original](narrow-viewport.original.png) | ![port](narrow-viewport.port.png) | ![difference](narrow-viewport.diff.png) |
 | line after a click and a hover elsewhere | ![original](line-after-a-click-and-a-hover-elsewhere.original.png) | ![port](line-after-a-click-and-a-hover-elsewhere.port.png) | ![difference](line-after-a-click-and-a-hover-elsewhere.diff.png) |
-
-## Noise of the browser, measured
-
-The three states with an allowance were taken in 20 separate sessions per side (`node scripts/noise.ts 20`). The original differs from its own first run in 1 of 19 runs (line focused, 5 pixels, 7 levels), 6 of 19 (line after a click, 2 pixels, 2 levels) and 1 of 19 (bars, 694 pixels, 14 levels); the port in 0 of 19, 7 of 19 and 1 of 19 with the same counts. The allowances equal the largest count seen.

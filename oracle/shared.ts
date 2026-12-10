@@ -14,6 +14,7 @@ export type Kind = "spark" | "bar" | "line" | "area"
 
 export interface Extras {
   readonly className?: string
+  readonly style?: Readonly<Record<string, number | string>>
   readonly ariaDescription?: string
   readonly aspectRatio?: number
   readonly initialWidth?: number

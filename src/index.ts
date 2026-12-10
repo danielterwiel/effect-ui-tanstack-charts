@@ -48,15 +48,16 @@ type AnyProps = ChartProps<any, any, any>
 // SAFETY: Effect UI does not validate props at run time, so the schema only carries the type
 const Props = Schema.Any as unknown as Schema.Codec<AnyProps>
 
-const unitless = new Set(["aspectRatio", "flex", "flexGrow", "flexShrink", "fontWeight", "lineHeight", "opacity", "order", "zIndex", "zoom"])
+const unitless = new Set(
+  "animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" ")
+)
 
 const cssText = (style: Readonly<Record<string, StyleValue>>): string | undefined => {
   const scratch = document.createElement("div").style
   for (const [name, value] of Object.entries(style)) {
     if (value === undefined) continue
-    const text = typeof value === "number" && !unitless.has(name) && !name.startsWith("--") ? `${value}px` : String(value)
-    if (name.startsWith("--")) scratch.setProperty(name, text)
-    else (scratch as unknown as Record<string, string>)[name] = text
+    if (name.startsWith("--")) scratch.setProperty(name, String(value))
+    else (scratch as unknown as Record<string, string>)[name === "float" ? "cssFloat" : name] = typeof value === "number" && value !== 0 && !unitless.has(name) ? `${value}px` : String(value).trim()
   }
   return scratch.cssText || undefined
 }

@@ -8,25 +8,13 @@ import { scaleLinear } from "@tanstack/charts/scales/linear";
 import { tooltip } from "@tanstack/charts/tooltip";
 // src/index.ts
 var Props = Schema.Any;
-var unitless = /* @__PURE__ */ new Set([
-	"aspectRatio",
-	"flex",
-	"flexGrow",
-	"flexShrink",
-	"fontWeight",
-	"lineHeight",
-	"opacity",
-	"order",
-	"zIndex",
-	"zoom"
-]);
+var unitless = new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));
 var cssText = (style) => {
 	const scratch = document.createElement("div").style;
 	for (const [name, value] of Object.entries(style)) {
 		if (value === void 0) continue;
-		const text = typeof value === "number" && !unitless.has(name) && !name.startsWith("--") ? `${value}px` : String(value);
-		if (name.startsWith("--")) scratch.setProperty(name, text);
-		else scratch[name] = text;
+		if (name.startsWith("--")) scratch.setProperty(name, String(value));
+		else scratch[name === "float" ? "cssFloat" : name] = typeof value === "number" && value !== 0 && !unitless.has(name) ? `${value}px` : String(value).trim();
 	}
 	return scratch.cssText || void 0;
 };

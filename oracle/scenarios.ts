@@ -127,6 +127,14 @@ const changes: ReadonlyArray<Scenario> = [
     steps: [call("setData", 6, 2), call("setExtras", { className: "card wide" }), call("setExtras", {}), call("setExtras", { className: "late" })]
   },
   {
+    name: "a caller's style with bare numbers, vendor names and custom properties, changed and taken away",
+    subject: "chart",
+    params: { kind: "line", rows: rows(14), ...sizes.line, extras: { style: { gridRow: 2, columnCount: 3, scale: 2, WebkitLineClamp: 3, msFlex: 1, order: 0, marginTop: 4, "--n": 5 } } },
+    viewport,
+    probes: [{ kind: "svg", selector: ".ts-chart-host", precision: 6 }],
+    steps: [call("setExtras", { style: { flexGrow: 2, top: 7, float: "left" } }), call("setExtras", {})]
+  },
+  {
     name: "description, tab index and id prefix given, changed and taken away",
     subject: "chart",
     params: { kind: "line", rows: rows(14), ...sizes.line, extras: { ariaDescription: "Fourteen days", tabIndex: 3, idPrefix: "mine" } },

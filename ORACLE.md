@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 48 |
+| Scenarios hand-written | 49 |
 | Scenarios generated (sequences run, shrinking included) | 120 |
-| Steps compared | 796 |
+| Steps compared | 798 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -73,6 +73,7 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | data change while the pointer rests on the plot | `chart` | real | 5 | 5 | equal |
 | a parent render with every chart prop stable re-lays-out after a font change | `chart` | real | 5 | 5 | equal |
 | a caller's class at the mount, changed and taken away | `chart` | real | 4 | 4 | equal |
+| a caller's style with bare numbers, vendor names and custom properties, changed and taken away | `chart` | real | 2 | 2 | equal |
 | description, tab index and id prefix given, changed and taken away | `chart` | real | 4 | 4 | equal |
 | aspect ratio and initial width in place of a height | `chart` | real | 4 | 4 | equal |
 | viewport resize with a fluid frame | `chart` | real | 4 | 4 | equal |

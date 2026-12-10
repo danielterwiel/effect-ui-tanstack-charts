@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 15,
+    "extraPortTests": 18,
     "pairedUpstreamLines": 1283,
     "pairedUnchangedLines": 536,
     "problems": 0
@@ -725,6 +725,10 @@
     {
       "file": "test/production.smoke.test.ts",
       "tests": 1
+    },
+    {
+      "file": "test/style-values.test.tsx",
+      "tests": 3
     },
     {
       "file": "test/surface.test.tsx",

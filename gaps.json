@@ -1,5 +1,5 @@
 {
-  "run": "2381d20a00d6",
+  "run": "158d9386e010",
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -14,18 +14,18 @@
       "skipped": 0
     }
   ],
-  "total": 75,
-  "killed": 64,
+  "total": 77,
+  "killed": 66,
   "outcomes": {
-    "killed": 64,
+    "killed": 66,
     "survived": 10,
     "unreached": 1
   },
   "gaps": [
     {
-      "id": "index.ts:M3",
+      "id": "index.ts:M4",
       "source": "src/index.ts",
-      "line": 56,
+      "line": 58,
       "function": "cssText",
       "operator": "if-false",
       "original": "value === undefined",
@@ -34,9 +34,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M20",
+      "id": "index.ts:M22",
       "source": "src/index.ts",
-      "line": 66,
+      "line": 67,
       "function": "Surface",
       "operator": "field-drop",
       "original": "args: { props: Schema.Any, idPrefix: Schema.String }",
@@ -45,9 +45,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M22",
+      "id": "index.ts:M24",
       "source": "src/index.ts",
-      "line": 66,
+      "line": 67,
       "function": "Surface",
       "operator": "field-drop",
       "original": "idPrefix: Schema.String",
@@ -56,9 +56,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M38",
+      "id": "index.ts:M40",
       "source": "src/index.ts",
-      "line": 78,
+      "line": 79,
       "function": "Surface",
       "operator": "return-undefined",
       "original": "Component.noop",
@@ -67,9 +67,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M42",
+      "id": "index.ts:M44",
       "source": "src/index.ts",
-      "line": 88,
+      "line": 89,
       "function": "ChartComponent",
       "operator": "field-drop",
       "original": "props: Props",
@@ -78,9 +78,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M43",
+      "id": "index.ts:M45",
       "source": "src/index.ts",
-      "line": 89,
+      "line": 90,
       "function": "ChartComponent",
       "operator": "field-drop",
       "original": "model: Schema.Null",
@@ -89,9 +89,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M44",
+      "id": "index.ts:M46",
       "source": "src/index.ts",
-      "line": 90,
+      "line": 91,
       "function": "ChartComponent",
       "operator": "field-drop",
       "original": "message: Schema.Never",
@@ -100,9 +100,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M46",
+      "id": "index.ts:M48",
       "source": "src/index.ts",
-      "line": 93,
+      "line": 94,
       "function": "init",
       "operator": "delete-call",
       "original": "keepByReference($.props)",
@@ -111,9 +111,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M47",
+      "id": "index.ts:M49",
       "source": "src/index.ts",
-      "line": 94,
+      "line": 95,
       "function": "init",
       "operator": "return-undefined",
       "original": "$.set(null)",
@@ -122,9 +122,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M48",
+      "id": "index.ts:M50",
       "source": "src/index.ts",
-      "line": 94,
+      "line": 95,
       "function": "init",
       "operator": "value-undefined",
       "original": "$.set(null)",
@@ -133,9 +133,9 @@
       "detail": null
     },
     {
-      "id": "index.ts:M51",
+      "id": "index.ts:M53",
       "source": "src/index.ts",
-      "line": 100,
+      "line": 101,
       "function": "update",
       "operator": "field-drop",
       "original": "update: ($) => $.model",

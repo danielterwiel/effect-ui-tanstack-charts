@@ -20,7 +20,7 @@ Result: **PASS, with 3 original test(s) failing (6 entries in known-failing.json
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 15 |
+| Tests only in the port | 18 |
 | Original lines unchanged, files with a counterpart | 41.8% (536 of 1,283) |
 | Problems | 0 |
 
@@ -88,5 +88,6 @@ Tests of an API this adapter does not expose.
 | --- | --- |
 | `test/early-window.test.ts` | 2 |
 | `test/production.smoke.test.ts` | 1 |
+| `test/style-values.test.tsx` | 3 |
 | `test/surface.test.tsx` | 10 |
 | `test/types.test.ts` | 2 |
